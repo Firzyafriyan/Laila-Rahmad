@@ -154,29 +154,36 @@ body {
   animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Floating luminous dust / petal particles */
-@keyframes petal-drift {
+/* Falling blue botanical leaves */
+@keyframes leaf-fall {
   0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    transform: translate3d(0, -48px, 0) rotate(0deg) scale(0.9);
     opacity: 0;
   }
-  18% {
-    opacity: 0.75;
+  10% {
+    opacity: var(--leaf-opacity, 0.72);
   }
-  82% {
-    opacity: 0.65;
+  35% {
+    transform: translate3d(var(--sway-a, 24px), 36vh, 0) rotate(95deg) scale(1);
+  }
+  68% {
+    transform: translate3d(var(--sway-b, -20px), 74vh, 0) rotate(195deg) scale(0.95);
+  }
+  90% {
+    opacity: var(--leaf-opacity, 0.72);
   }
   100% {
-    transform: translate3d(var(--drift-x, 24px), -140px, 0) rotate(140deg) scale(1.05);
+    transform: translate3d(var(--sway-c, 16px), 112vh, 0) rotate(290deg) scale(0.88);
     opacity: 0;
   }
 }
 
-.petal-particle {
+.falling-leaf {
   position: absolute;
-  border-radius: 9999px 2px 9999px 2px;
+  top: -32px;
   pointer-events: none;
-  animation: petal-drift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+  animation: leaf-fall var(--dur, 11s) linear var(--delay, 0s) infinite;
 }
 
 /* Smooth accordion expand for Digital Gift drawer */

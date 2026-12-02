@@ -1,33 +1,51 @@
 ---
 interface Props {
   tone?: "light" | "blue";
+  fixed?: boolean;
 }
 
-const { tone = "light" } = Astro.props;
+const { tone = "blue", fixed = false } = Astro.props;
 
-const particles = [
-  { left: "10%", top: "78%", size: "8px", dur: "8.5s", delay: "0s", drift: "18px" },
-  { left: "22%", top: "86%", size: "6px", dur: "10.5s", delay: "1.4s", drift: "-20px" },
-  { left: "38%", top: "74%", size: "9px", dur: "9.2s", delay: "2.8s", drift: "26px" },
-  { left: "54%", top: "88%", size: "7px", dur: "11s", delay: "0.7s", drift: "-14px" },
-  { left: "68%", top: "80%", size: "8px", dur: "9.8s", delay: "3.3s", drift: "22px" },
-  { left: "84%", top: "76%", size: "6px", dur: "8.8s", delay: "1.9s", drift: "-24px" },
-  { left: "90%", top: "88%", size: "10px", dur: "12s", delay: "4.1s", drift: "-18px" },
+const leaves = [
+  { left: "6%", width: "14px", height: "19px", dur: "10.5s", delay: "-1.8s", swayA: "22px", swayB: "-18px", swayC: "14px", opacity: "0.72", color: 0 },
+  { left: "15%", width: "18px", height: "24px", dur: "13s", delay: "-6.4s", swayA: "-24px", swayB: "18px", swayC: "-14px", opacity: "0.62", color: 1 },
+  { left: "24%", width: "12px", height: "16px", dur: "9.8s", delay: "-4.1s", swayA: "18px", swayB: "-14px", swayC: "12px", opacity: "0.68", color: 2 },
+  { left: "35%", width: "16px", height: "21px", dur: "12.2s", delay: "-9.2s", swayA: "-20px", swayB: "24px", swayC: "-12px", opacity: "0.65", color: 0 },
+  { left: "46%", width: "13px", height: "18px", dur: "11.4s", delay: "-3.0s", swayA: "26px", swayB: "-16px", swayC: "18px", opacity: "0.7", color: 1 },
+  { left: "56%", width: "17px", height: "23px", dur: "13.8s", delay: "-7.6s", swayA: "-22px", swayB: "20px", swayC: "-16px", opacity: "0.6", color: 2 },
+  { left: "67%", width: "14px", height: "19px", dur: "10.2s", delay: "-5.3s", swayA: "20px", swayB: "-22px", swayC: "14px", opacity: "0.72", color: 0 },
+  { left: "77%", width: "19px", height: "25px", dur: "14.4s", delay: "-10.5s", swayA: "-26px", swayB: "16px", swayC: "-18px", opacity: "0.58", color: 1 },
+  { left: "86%", width: "13px", height: "17px", dur: "11.1s", delay: "-2.4s", swayA: "16px", swayB: "-20px", swayC: "10px", opacity: "0.7", color: 2 },
+  { left: "93%", width: "15px", height: "20px", dur: "12.6s", delay: "-8.1s", swayA: "-18px", swayB: "22px", swayC: "-14px", opacity: "0.65", color: 0 },
 ];
 
-const colorClass =
+const palette =
   tone === "light"
-    ? "bg-gradient-to-br from-[#DCE8F5]/70 to-[#E6CFA3]/55"
-    : "bg-gradient-to-br from-[#5B82B2]/45 to-[#C9A96E]/35";
+    ? ["text-[#9CC0E7]", "text-[#7FA6D6]", "text-[#C2DBF5]"]
+    : ["text-[#5B82B2]", "text-[#7FA6D6]", "text-[#3E689C]"];
 ---
 
-<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+<div
+  class={`pointer-events-none inset-0 overflow-hidden ${fixed ? "fixed z-20" : "absolute"}`}
+  aria-hidden="true"
+>
   {
-    particles.map((p) => (
+    leaves.map((leaf) => (
       <span
-        class={`petal-particle ${colorClass}`}
-        style={`left:${p.left};top:${p.top};width:${p.size};height:${p.size};--dur:${p.dur};--delay:${p.delay};--drift-x:${p.drift};`}
-      />
+        class={`falling-leaf ${palette[leaf.color]}`}
+        style={`left:${leaf.left};width:${leaf.width};height:${leaf.height};--dur:${leaf.dur};--delay:${leaf.delay};--sway-a:${leaf.swayA};--sway-b:${leaf.swayB};--sway-c:${leaf.swayC};--leaf-opacity:${leaf.opacity};`}
+      >
+        <svg viewBox="0 0 24 32" fill="currentColor" class="h-full w-full drop-shadow-[0_2px_4px_rgba(19,41,75,0.14)]">
+          <path d="M12 1C6.5 7 3 13.5 3 19.5C3 25.5 7 30 12 31C17 30 21 25.5 21 19.5C21 13.5 17.5 7 12 1Z" />
+          <path
+            d="M12 4.5V28.5"
+            stroke="rgba(255,255,255,0.38)"
+            stroke-width="1.1"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </svg>
+      </span>
     ))
   }
 </div>
