@@ -1,0 +1,33 @@
+---
+interface Props {
+  tone?: "light" | "blue";
+}
+
+const { tone = "light" } = Astro.props;
+
+const particles = [
+  { left: "10%", top: "78%", size: "8px", dur: "8.5s", delay: "0s", drift: "18px" },
+  { left: "22%", top: "86%", size: "6px", dur: "10.5s", delay: "1.4s", drift: "-20px" },
+  { left: "38%", top: "74%", size: "9px", dur: "9.2s", delay: "2.8s", drift: "26px" },
+  { left: "54%", top: "88%", size: "7px", dur: "11s", delay: "0.7s", drift: "-14px" },
+  { left: "68%", top: "80%", size: "8px", dur: "9.8s", delay: "3.3s", drift: "22px" },
+  { left: "84%", top: "76%", size: "6px", dur: "8.8s", delay: "1.9s", drift: "-24px" },
+  { left: "90%", top: "88%", size: "10px", dur: "12s", delay: "4.1s", drift: "-18px" },
+];
+
+const colorClass =
+  tone === "light"
+    ? "bg-gradient-to-br from-[#DCE8F5]/70 to-[#E6CFA3]/55"
+    : "bg-gradient-to-br from-[#5B82B2]/45 to-[#C9A96E]/35";
+---
+
+<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  {
+    particles.map((p) => (
+      <span
+        class={`petal-particle ${colorClass}`}
+        style={`left:${p.left};top:${p.top};width:${p.size};height:${p.size};--dur:${p.dur};--delay:${p.delay};--drift-x:${p.drift};`}
+      />
+    ))
+  }
+</div>

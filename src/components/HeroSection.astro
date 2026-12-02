@@ -1,0 +1,81 @@
+---
+import { CalendarHeart } from "@lucide/astro";
+import { WEDDING_DATA } from "../data/weddingData";
+import FloatingPetals from "./FloatingPetals.astro";
+import OrnamentalDivider from "./OrnamentalDivider.astro";
+---
+
+<section id="hero" class="relative bg-[#F5F8FC]">
+  <!-- Hero Photo Banner: background foto pengantin + ornamen floral + card arch di tengah -->
+  <div class="relative overflow-hidden bg-[#13294B] px-6 pt-9 pb-8 text-center">
+    <!-- Background Foto Pengantin (lembut agar card utama di tengah tetap menonjol) -->
+    <img
+      src="/images/couple-close.jpg"
+      alt=""
+      data-parallax="0.12"
+      class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-[50%_22%] opacity-45 blur-[2px] transition-transform duration-300 ease-out"
+    />
+
+    <!-- Gradient navy lembut untuk nuansa biru elegan dan keterbacaan teks -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E203C]/70 via-[#13294B]/45 to-[#0F2340]/88"></div>
+
+    <!-- Ornamen Floral Tetap di Sudut-Sudut -->
+    <img
+      src="/images/floral-ornaments-overlay.webp"
+      alt=""
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-95"
+    />
+
+    <FloatingPetals tone="light" />
+
+    <div class="relative z-10 mx-auto max-w-sm">
+      <div data-reveal="arch">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#EBF2FA] drop-shadow-[0_2px_8px_rgba(8,18,36,0.75)]">
+          The Wedding of
+        </p>
+
+        <!-- Card Foto Arch di Tengah -->
+        <div class="mt-4 mb-5 flex justify-center">
+          <div class="group relative h-64 w-52 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/80 bg-white/95 p-1.5 shadow-[0_20px_48px_rgba(6,14,28,0.5)]">
+            <div class="pointer-events-none absolute inset-2.5 z-10 rounded-t-full rounded-b-2xl border border-[#C9A96E]/65"></div>
+            <img
+              src="/images/couple-close.jpg"
+              alt="Lailatul Fitria & Rahmad Dony Suliyanto"
+              class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+        </div>
+
+        <h2 class="font-serif text-[2.85rem] font-semibold leading-[1.08] tracking-wide text-white drop-shadow-[0_3px_14px_rgba(8,18,36,0.75)]">
+          {WEDDING_DATA.bride.shortName}
+          <span class="mx-2 font-normal italic text-[#A7C7E7]">&amp;</span>
+          {WEDDING_DATA.groom.shortName}
+        </h2>
+
+        <div class="mt-3.5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#0E203C]/70 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-white shadow-sm backdrop-blur-md">
+          <CalendarHeart class="h-3.5 w-3.5 text-[#E6CFA3]" />
+          <span>{WEDDING_DATA.highlightDates}</span>
+        </div>
+
+        <p class="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#DCE8F5] drop-shadow-[0_1px_6px_rgba(8,18,36,0.8)]">
+          Save The Date
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Card di Bawah Save The Date -->
+  <div class="relative px-6 pt-7 pb-10 text-center">
+    <div data-reveal="up" style="transition-delay: 120ms;" class="mx-auto max-w-sm">
+      <div class="rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-6 shadow-[0_14px_34px_rgba(19,41,75,0.08)]">
+        <OrnamentalDivider />
+        <p class="font-serif text-[1.05rem] italic leading-relaxed text-[#243B61]">
+          {WEDDING_DATA.quote.text}
+        </p>
+        <p class="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2B4C7E]">
+          ({WEDDING_DATA.quote.source})
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

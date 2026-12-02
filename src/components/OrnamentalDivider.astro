@@ -1,0 +1,24 @@
+---
+interface Props {
+  light?: boolean;
+}
+
+const { light = false } = Astro.props;
+const lineColor = light ? "bg-white/25" : "bg-[#5B82B2]/35";
+const diamondColor = light ? "text-[#E6CFA3]" : "text-[#2B4C7E]";
+---
+
+<div class="my-4 flex items-center justify-center gap-3">
+  <span class={`h-px w-12 ${lineColor}`}></span>
+  <svg
+    viewBox="0 0 24 24"
+    class={`h-4 w-4 ${diamondColor}`}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    aria-hidden="true"
+  >
+    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+  </svg>
+  <span class={`h-px w-12 ${lineColor}`}></span>
+</div>

@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --vh: 1vh;
+  --navy-deep: #13294b;
+  --blue-royal: #2b4c7e;
+  --blue-slate: #5b82b2;
+  --blue-powder: #dce8f5;
+  --ice-white: #f5f8fc;
+  --gold-champagne: #c9a96e;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0d1e38;
+  color: #1b2a4a;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Choreographed Scroll-Reveal Variants (Full Animasi)
+   ========================================================= */
+[data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="up"] {
+  transform: translateY(34px) scale(0.97);
+}
+
+[data-reveal="zoom"] {
+  transform: scale(0.9);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+[data-reveal="arch"] {
+  transform: translateY(26px) scale(0.94);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Cover staggered entrance */
+@keyframes cover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-cover-1 {
+  animation: cover-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.animate-cover-2 {
+  animation: cover-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+.animate-cover-3 {
+  animation: cover-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+.animate-cover-4 {
+  animation: cover-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+/* Shimmer sweep on CTA buttons & luxury cards */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmer-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floating music vinyl spin & ambient float */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 7s linear infinite;
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Floating luminous dust / petal particles */
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 24px), -140px, 0) rotate(140deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.petal-particle {
+  position: absolute;
+  border-radius: 9999px 2px 9999px 2px;
+  pointer-events: none;
+  animation: petal-drift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Smooth accordion expand for Digital Gift drawer */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.accordion-grid.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Digit pop on countdown update */
+@keyframes digit-pop {
+  0% {
+    transform: translateY(-4px) scale(0.94);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.digit-pop {
+  animation: digit-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e8f0f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #8aa7cc;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

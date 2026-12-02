@@ -1,0 +1,56 @@
+---
+import { WEDDING_DATA } from "../data/weddingData";
+import FloatingPetals from "./FloatingPetals.astro";
+
+const units = [
+  { id: "cd-days", label: "Hari" },
+  { id: "cd-hours", label: "Jam" },
+  { id: "cd-minutes", label: "Menit" },
+  { id: "cd-seconds", label: "Detik" },
+];
+---
+
+<section class="relative overflow-hidden bg-[#13294B] px-6 py-12 text-center text-white">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(91,130,178,0.28),_transparent_65%)]"></div>
+  <FloatingPetals tone="light" />
+
+  <div class="relative z-10 mx-auto max-w-sm">
+    <div data-reveal="up">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E6CFA3]">
+        Save The Date
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-semibold tracking-wide text-white">
+        Menghitung Hari
+      </h2>
+      <p id="cd-target-label" class="mt-1.5 text-xs font-medium text-[#DCE8F5]/85">
+        Menuju Akad Nikah — 10 Desember 2026
+      </p>
+
+      <div class="mt-6 grid grid-cols-4 gap-2.5">
+        {
+          units.map((unit, idx) => (
+            <div
+              data-reveal="zoom"
+              style={`transition-delay: ${80 + idx * 70}ms;`}
+              class="rounded-2xl border border-white/15 bg-white/10 px-2 py-3.5 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 hover:border-[#E6CFA3]/45"
+            >
+              <span
+                id={unit.id}
+                class="block font-serif text-3xl font-semibold tabular-nums text-white"
+              >
+                00
+              </span>
+              <span class="mt-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#DCE8F5]/85">
+                {unit.label}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="mt-6 font-serif text-base italic leading-relaxed text-[#DCE8F5]/90">
+        {WEDDING_DATA.countdownNote}
+      </p>
+    </div>
+  </div>
+</section>

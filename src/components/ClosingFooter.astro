@@ -1,0 +1,113 @@
+---
+import { Check, Copy, Link2, Share2, X } from "@lucide/astro";
+import { WEDDING_DATA } from "../data/weddingData";
+import FloatingPetals from "./FloatingPetals.astro";
+import MonogramCrest from "./MonogramCrest.astro";
+import OrnamentalDivider from "./OrnamentalDivider.astro";
+---
+
+<footer class="relative overflow-hidden bg-[#13294B] px-6 pt-12 pb-28 text-center text-white">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(91,130,178,0.28),_transparent_65%)]"></div>
+  <FloatingPetals tone="light" />
+
+  <div class="relative z-10 mx-auto max-w-sm">
+    <div data-reveal="up">
+      <p class="text-sm leading-relaxed text-[#EBF2FA]/90">
+        {WEDDING_DATA.closingMessage}
+      </p>
+
+      <OrnamentalDivider light />
+
+      <p class="text-xs font-medium uppercase tracking-[0.22em] text-[#E6CFA3]">
+        Kami yang berbahagia,
+      </p>
+
+      <h2 class="mt-2 font-serif text-4xl font-semibold text-white">
+        {WEDDING_DATA.bride.shortName}{" "}
+        <span class="italic font-normal text-[#E6CFA3]">&amp;</span>{" "}
+        {WEDDING_DATA.groom.shortName}
+      </h2>
+
+      <div class="mt-6">
+        <MonogramCrest variant="dark" size="sm" />
+      </div>
+
+      <div class="mt-8">
+        <button
+          id="open-link-modal-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-medium text-[#DCE8F5] transition hover:bg-white/20"
+        >
+          <Share2 class="h-3.5 w-3.5 text-[#E6CFA3]" />
+          <span>Buat Link Tamu (?to=)</span>
+        </button>
+      </div>
+
+      <p class="mt-6 text-[11px] text-[#DCE8F5]/60">
+        The Wedding of Laila &amp; Rahmad • 2026
+      </p>
+    </div>
+  </div>
+
+  <!-- Guest Link Generator Modal -->
+  <div
+    id="guest-link-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#091529]/75 p-4 backdrop-blur-xs"
+    aria-hidden="true"
+  >
+    <div class="w-full max-w-sm rounded-3xl border border-[#5B82B2]/35 bg-white p-6 text-left text-[#13294B] shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <Link2 class="h-4 w-4 text-[#2B4C7E]" />
+          <h3 class="font-serif text-xl font-semibold">Generator Link Tamu</h3>
+        </div>
+        <button
+          id="close-link-modal-btn"
+          type="button"
+          aria-label="Tutup modal"
+          class="cursor-pointer rounded-full p-1 text-[#526583] hover:bg-[#E8F0F8]"
+        >
+          <X class="h-4 w-4" />
+        </button>
+      </div>
+
+      <p class="mt-1.5 text-xs text-[#526583]">
+        Masukkan nama tamu untuk membuat tautan personal atau pesan siap kirim ke
+        WhatsApp.
+      </p>
+
+      <input
+        id="guest-link-input"
+        type="text"
+        value="Mbak Ella"
+        placeholder="Contoh: Mbak Ella"
+        class="mt-3 w-full rounded-xl border border-[#5B82B2]/35 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#2B4C7E]"
+      />
+
+      <div
+        id="guest-link-preview"
+        class="mt-3 rounded-xl bg-[#F0F5FB] p-3 text-[11px] break-all text-[#2B4C7E]"
+      ></div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button
+          id="copy-guest-url-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#2B4C7E]/30 bg-[#F5F8FC] px-3 py-2.5 text-xs font-semibold text-[#13294B] hover:bg-[#E8F0F8]"
+        >
+          <Copy class="h-3.5 w-3.5" />
+          <span id="copy-guest-url-label">Salin Link</span>
+        </button>
+
+        <button
+          id="copy-guest-wa-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#13294B] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#2B4C7E]"
+        >
+          <Check class="h-3.5 w-3.5 text-[#E6CFA3]" />
+          <span id="copy-guest-wa-label">Salin Teks WA</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>

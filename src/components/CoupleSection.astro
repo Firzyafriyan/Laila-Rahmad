@@ -1,0 +1,82 @@
+---
+import { WEDDING_DATA } from "../data/weddingData";
+import OrnamentalDivider from "./OrnamentalDivider.astro";
+
+const coupleCards = [
+  {
+    ...WEDDING_DATA.bride,
+    roleLabel: "Mempelai Wanita",
+    reveal: "left",
+    delay: 80,
+  },
+  {
+    ...WEDDING_DATA.groom,
+    roleLabel: "Mempelai Pria",
+    reveal: "right",
+    delay: 160,
+  },
+];
+---
+
+<section
+  id="mempelai"
+  class="bg-gradient-to-b from-[#F5F8FC] via-[#EBF2FA] to-[#F5F8FC] px-6 py-12 text-center"
+>
+  <div class="mx-auto max-w-sm">
+    <div data-reveal="up">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#2B4C7E]">
+        Bride &amp; Groom
+      </p>
+      <h2 class="mt-1 font-serif text-3xl font-semibold text-[#13294B]">
+        Assalamu&apos;alaikum Wr. Wb.
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#526583]">
+        {WEDDING_DATA.introMessage}
+      </p>
+    </div>
+
+    <div class="mt-8 space-y-5">
+      {
+        coupleCards.map((person, index) => (
+          <>
+            <div data-reveal={person.reveal} style={`transition-delay: ${person.delay}ms;`}>
+              <div class="group rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-7 shadow-[0_14px_34px_rgba(19,41,75,0.06)] transition-transform duration-500 hover:-translate-y-1">
+                <div class="mx-auto mb-4 flex h-24 w-20 flex-col items-center justify-center rounded-t-full rounded-b-2xl border border-[#2B4C7E]/25 bg-gradient-to-b from-[#EBF2FA] to-[#DCE8F5] shadow-inner transition-transform duration-500 group-hover:scale-105">
+                  <span class="font-serif text-4xl font-semibold text-[#13294B]">
+                    {person.initial}
+                  </span>
+                </div>
+
+                <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#5B82B2]">
+                  {person.roleLabel}
+                </p>
+
+                <h3 class="mt-1.5 font-serif text-3xl font-semibold text-[#13294B]">
+                  {person.fullName}
+                </h3>
+
+                <OrnamentalDivider />
+
+                <p class="text-xs font-medium text-[#526583]">{person.parentLabel}</p>
+                <p class="mt-1 text-sm font-semibold text-[#1B2A4A]">
+                  {person.father}
+                </p>
+                <p class="text-sm font-semibold text-[#1B2A4A]">
+                  &amp; {person.mother}
+                </p>
+              </div>
+            </div>
+
+            {index === 0 && (
+              <div data-reveal="zoom" style="transition-delay: 120ms;">
+                <div class="py-1 font-serif text-3xl italic text-[#2B4C7E]">
+                  &amp;
+                </div>
+              </div>
+            )}
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  variant?: "dark" | "light";
+  size?: "sm" | "md" | "lg";
+}
+
+const { variant = "dark", size = "md" } = Astro.props;
+const isDark = variant === "dark";
+const dims =
+  size === "lg" ? "h-36 w-28" : size === "sm" ? "h-20 w-16" : "h-28 w-22";
+const textSize =
+  size === "lg" ? "text-3xl" : size === "sm" ? "text-xl" : "text-2xl";
+---
+
+<div
+  class={`relative mx-auto flex items-center justify-center rounded-t-full rounded-b-2xl border backdrop-blur-sm ${dims} ${
+    isDark
+      ? "border-[#C9A96E]/55 bg-[#0F2340]/65 text-white shadow-[0_12px_36px_rgba(7,16,32,0.45)]"
+      : "border-[#2B4C7E]/30 bg-white/85 text-[#13294B] shadow-[0_12px_32px_rgba(19,41,75,0.10)]"
+  }`}
+>
+  <div
+    class={`pointer-events-none absolute inset-1.5 rounded-t-full rounded-b-xl border ${
+      isDark ? "border-white/20" : "border-[#5B82B2]/25"
+    }`}
+  ></div>
+  <div class="relative flex flex-col items-center justify-center leading-none">
+    <span class={`font-serif font-semibold tracking-wider ${textSize}`}>
+      L <span class="italic font-normal text-[#C9A96E]">&amp;</span> R
+    </span>
+    <span
+      class={`mt-1.5 text-[9px] font-medium uppercase tracking-[0.28em] ${
+        isDark ? "text-[#DCE8F5]/80" : "text-[#526583]"
+      }`}
+    >
+      12 . 2026
+    </span>
+  </div>
+</div>

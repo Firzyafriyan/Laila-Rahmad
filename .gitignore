@@ -1,0 +1,17 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw high-res source photo (already optimized into public/images/)
+IMG_4608.JPG.jpeg
