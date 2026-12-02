@@ -2,14 +2,16 @@ import { neon } from "@neondatabase/serverless";
 
 let schemaReadyPromise: Promise<void> | null = null;
 
-function readEnv(key: string): string | undefined {
-  const fromProcess = typeof process !== "undefined" ? process.env[key] : undefined;
-  const fromMeta = (import.meta.env as Record<string, string | undefined>)[key];
-  return (fromProcess ?? fromMeta)?.trim() || undefined;
+function normalizeEnv(val: string | undefined): string | undefined {
+  const trimmed = val?.trim();
+  return trimmed ? trimmed : undefined;
 }
 
 export function getDatabaseUrl(): string | undefined {
-  return readEnv("DATABASE_URL");
+  return (
+    normalizeEnv(typeof process !== "undefined" ? process.env.DATABASE_URL : undefined) ??
+    normalizeEnv(import.meta.env.DATABASE_URL)
+  );
 }
 
 export function isDatabaseConfigured(): boolean {
@@ -17,7 +19,13 @@ export function isDatabaseConfigured(): boolean {
 }
 
 export function getAdminPin(): string {
-  return readEnv("ADMIN_PIN") ?? readEnv("PUBLIC_ADMIN_PIN") ?? "Aksara17";
+  return (
+    normalizeEnv(typeof process !== "undefined" ? process.env.ADMIN_PIN : undefined) ??
+    normalizeEnv(import.meta.env.ADMIN_PIN) ??
+    normalizeEnv(typeof process !== "undefined" ? process.env.PUBLIC_ADMIN_PIN : undefined) ??
+    normalizeEnv(import.meta.env.PUBLIC_ADMIN_PIN) ??
+    "Aksara17"
+  );
 }
 
 export function isAdminAuthorized(request: Request): boolean {
