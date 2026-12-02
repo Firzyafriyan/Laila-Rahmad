@@ -2,6 +2,7 @@
 import { CalendarHeart } from "@lucide/astro";
 import { WEDDING_DATA } from "../data/weddingData";
 import FloatingPetals from "./FloatingPetals.astro";
+import FloralBackdrop from "./FloralBackdrop.astro";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 ---
 
@@ -65,9 +66,10 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
   </div>
 
   <!-- Quote Card di Bawah Save The Date -->
-  <div class="relative px-6 pt-7 pb-10 text-center">
-    <div data-reveal="up" style="transition-delay: 120ms;" class="mx-auto max-w-sm">
-      <div class="rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-6 shadow-[0_14px_34px_rgba(19,41,75,0.08)]">
+  <div class="relative overflow-hidden bg-[#F5F8FC] px-6 pt-7 pb-10 text-center">
+    <FloralBackdrop variant="light" flip />
+    <div data-reveal="up" style="transition-delay: 120ms;" class="relative z-10 mx-auto max-w-sm">
+      <div class="rounded-3xl border border-[#5B82B2]/25 bg-white/92 px-6 py-6 shadow-[0_14px_34px_rgba(19,41,75,0.08)] backdrop-blur-[2px]">
         <OrnamentalDivider />
         <p class="font-serif text-[1.05rem] italic leading-relaxed text-[#243B61]">
           {WEDDING_DATA.quote.text}

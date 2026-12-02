@@ -2,12 +2,14 @@
 import { Check, Copy, Link2, Share2, X } from "@lucide/astro";
 import { WEDDING_DATA } from "../data/weddingData";
 import FloatingPetals from "./FloatingPetals.astro";
+import FloralBackdrop from "./FloralBackdrop.astro";
 import MonogramCrest from "./MonogramCrest.astro";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 ---
 
 <footer class="relative overflow-hidden bg-[#13294B] px-6 pt-12 pb-28 text-center text-white">
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(91,130,178,0.28),_transparent_65%)]"></div>
+  <FloralBackdrop variant="dark" flip />
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(91,130,178,0.22),_transparent_65%)]"></div>
   <FloatingPetals tone="light" />
 
   <div class="relative z-10 mx-auto max-w-sm">

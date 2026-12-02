@@ -5,10 +5,12 @@ import {
   MessageSquareHeart,
   Send,
 } from "@lucide/astro";
+import FloralBackdrop from "./FloralBackdrop.astro";
 ---
 
-<section id="ucapan" class="bg-[#F5F8FC] px-6 py-12">
-  <div class="mx-auto max-w-sm">
+<section id="ucapan" class="relative overflow-hidden bg-[#F5F8FC] px-6 py-12">
+  <FloralBackdrop variant="light" flip />
+  <div class="relative z-10 mx-auto max-w-sm">
     <div data-reveal="up" class="text-center">
       <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F0F8] text-[#2B4C7E]">
         <MessageSquareHeart class="h-6 w-6" />
@@ -25,13 +27,13 @@ import {
     </div>
 
     <div data-reveal="up" style="transition-delay: 80ms;" class="mt-5 grid grid-cols-2 gap-3">
-      <div class="rounded-2xl border border-[#5B82B2]/25 bg-white px-4 py-3 text-center shadow-xs">
+      <div class="rounded-2xl border border-[#5B82B2]/25 bg-white/92 px-4 py-3 text-center shadow-xs backdrop-blur-[2px]">
         <span id="hadir-count" class="font-serif text-2xl font-semibold text-[#13294B]">
           2
         </span>
         <p class="text-[11px] font-medium text-[#2B4C7E]">Hadir</p>
       </div>
-      <div class="rounded-2xl border border-[#5B82B2]/25 bg-white px-4 py-3 text-center shadow-xs">
+      <div class="rounded-2xl border border-[#5B82B2]/25 bg-white/92 px-4 py-3 text-center shadow-xs backdrop-blur-[2px]">
         <span id="tidak-hadir-count" class="font-serif text-2xl font-semibold text-[#13294B]">
           1
         </span>
@@ -42,7 +44,7 @@ import {
     <div data-reveal="up" style="transition-delay: 140ms;">
       <form
         id="rsvp-form"
-        class="mt-5 space-y-4 rounded-3xl border border-[#5B82B2]/25 bg-white p-5 shadow-[0_12px_30px_rgba(19,41,75,0.06)]"
+        class="mt-5 space-y-4 rounded-3xl border border-[#5B82B2]/25 bg-white/92 p-5 shadow-[0_12px_30px_rgba(19,41,75,0.06)] backdrop-blur-[2px]"
       >
         <div>
           <label for="rsvp-name" class="block text-xs font-semibold text-[#13294B]">

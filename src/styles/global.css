@@ -119,20 +119,7 @@ body {
   pointer-events: none;
 }
 
-/* Floating music vinyl spin & ambient float */
-@keyframes slow-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-slow-spin {
-  animation: slow-spin 7s linear infinite;
-}
-
+/* Ambient float */
 @keyframes gentle-float {
   0%,
   100% {

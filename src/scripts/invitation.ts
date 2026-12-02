@@ -18,17 +18,15 @@ function initViewportHeight(): void {
   window.addEventListener("resize", updateVh);
 }
 
-/** Handles CoverGate lock, ?to= personalization, and background music playback. */
+/** Handles CoverGate lock, ?to= personalization, and background music auto-play/auto-stop. */
 function initCoverAndAudio(guestName: string): void {
   const coverGate = document.getElementById("cover-gate");
   const coverGuestEl = document.getElementById("cover-guest-name");
   const openBtn = document.getElementById("open-invitation-btn");
   const floatingControls = document.getElementById("floating-controls");
   const audio = document.getElementById("bg-audio") as HTMLAudioElement | null;
-  const musicBtn = document.getElementById("music-toggle-btn");
-  const discIcon = document.getElementById("music-disc-icon");
-  const playBadge = document.getElementById("music-play-badge");
-  const pauseBadge = document.getElementById("music-pause-badge");
+
+  let hasOpenedInvitation = false;
 
   if (coverGuestEl) {
     coverGuestEl.textContent = guestName;
@@ -36,13 +34,20 @@ function initCoverAndAudio(guestName: string): void {
 
   document.body.style.overflow = "hidden";
 
-  const syncMusicUi = (playing: boolean) => {
-    discIcon?.classList.toggle("animate-slow-spin", playing);
-    playBadge?.classList.toggle("hidden", playing);
-    pauseBadge?.classList.toggle("hidden", !playing);
+  const stopAudio = () => {
+    if (audio && !audio.paused) {
+      audio.pause();
+    }
+  };
+
+  const resumeAudio = () => {
+    if (hasOpenedInvitation && audio && audio.paused && !document.hidden) {
+      audio.play().catch(() => {});
+    }
   };
 
   openBtn?.addEventListener("click", () => {
+    hasOpenedInvitation = true;
     if (coverGate) {
       coverGate.classList.add("-translate-y-full", "opacity-0", "pointer-events-none");
       coverGate.setAttribute("aria-hidden", "true");
@@ -52,32 +57,23 @@ function initCoverAndAudio(guestName: string): void {
 
     if (audio) {
       audio.volume = 0.55;
-      audio
-        .play()
-        .then(() => syncMusicUi(true))
-        .catch(() => syncMusicUi(false));
-    }
-  });
-
-  musicBtn?.addEventListener("click", () => {
-    if (!audio) return;
-    if (audio.paused) {
-      audio
-        .play()
-        .then(() => syncMusicUi(true))
-        .catch(() => syncMusicUi(false));
-    } else {
-      audio.pause();
-      syncMusicUi(false);
+      audio.play().catch(() => {});
     }
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && audio && !audio.paused) {
-      audio.pause();
-      syncMusicUi(false);
+    if (document.hidden) {
+      stopAudio();
+    } else {
+      resumeAudio();
     }
   });
+
+  window.addEventListener("pagehide", stopAudio);
+  window.addEventListener("beforeunload", stopAudio);
+  window.addEventListener("blur", stopAudio);
+  window.addEventListener("pageshow", resumeAudio);
+  window.addEventListener("focus", resumeAudio);
 }
 
 /** Observes [data-reveal] elements, active nav pills, and lightweight scroll parallax. */
@@ -301,7 +297,7 @@ function initRsvp(guestName: string): void {
   const createWishCard = (wish: WishItem): HTMLElement => {
     const article = document.createElement("article");
     article.className =
-      "rounded-2xl border border-[#5B82B2]/20 bg-white p-4 shadow-xs transition-all duration-300";
+      "rounded-2xl border border-[#5B82B2]/20 bg-white/92 p-4 shadow-xs backdrop-blur-[2px] transition-all duration-300";
 
     const topRow = document.createElement("div");
     topRow.className = "flex items-start justify-between gap-2";

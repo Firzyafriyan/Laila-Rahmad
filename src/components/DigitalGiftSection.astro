@@ -1,15 +1,17 @@
 ---
 import { Check, ChevronDown, Copy, Gift, Smartphone } from "@lucide/astro";
 import { WEDDING_DATA } from "../data/weddingData";
+import FloralBackdrop from "./FloralBackdrop.astro";
 ---
 
 <section
   id="amplop"
-  class="bg-gradient-to-b from-[#E8F0F8] to-[#F5F8FC] px-6 py-12 text-center"
+  class="relative overflow-hidden bg-[#F5F8FC] px-6 py-12 text-center"
 >
-  <div class="mx-auto max-w-sm">
+  <FloralBackdrop variant="light" />
+  <div class="relative z-10 mx-auto max-w-sm">
     <div data-reveal="up">
-      <div class="rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-8 shadow-[0_14px_34px_rgba(19,41,75,0.06)]">
+      <div class="rounded-3xl border border-[#5B82B2]/25 bg-white/92 px-6 py-8 shadow-[0_14px_34px_rgba(19,41,75,0.06)] backdrop-blur-[2px]">
         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF2FA] text-[#2B4C7E]">
           <Gift class="h-6 w-6" />
         </div>

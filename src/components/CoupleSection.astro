@@ -1,5 +1,6 @@
 ---
 import { WEDDING_DATA } from "../data/weddingData";
+import FloralBackdrop from "./FloralBackdrop.astro";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 
 const coupleCards = [
@@ -20,9 +21,10 @@ const coupleCards = [
 
 <section
   id="mempelai"
-  class="bg-gradient-to-b from-[#F5F8FC] via-[#EBF2FA] to-[#F5F8FC] px-6 py-12 text-center"
+  class="relative overflow-hidden bg-[#F5F8FC] px-6 py-12 text-center"
 >
-  <div class="mx-auto max-w-sm">
+  <FloralBackdrop variant="light" />
+  <div class="relative z-10 mx-auto max-w-sm">
     <div data-reveal="up">
       <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#2B4C7E]">
         Bride &amp; Groom
@@ -40,7 +42,7 @@ const coupleCards = [
         coupleCards.map((person, index) => (
           <>
             <div data-reveal={person.reveal} style={`transition-delay: ${person.delay}ms;`}>
-              <div class="group rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-7 shadow-[0_14px_34px_rgba(19,41,75,0.06)] transition-transform duration-500 hover:-translate-y-1">
+              <div class="group rounded-3xl border border-[#5B82B2]/25 bg-white/92 px-6 py-7 shadow-[0_14px_34px_rgba(19,41,75,0.06)] backdrop-blur-[2px] transition-transform duration-500 hover:-translate-y-1">
                 <div class="mx-auto mb-4 flex h-24 w-20 flex-col items-center justify-center rounded-t-full rounded-b-2xl border border-[#2B4C7E]/25 bg-gradient-to-b from-[#EBF2FA] to-[#DCE8F5] shadow-inner transition-transform duration-500 group-hover:scale-105">
                   <span class="font-serif text-4xl font-semibold text-[#13294B]">
                     {person.initial}

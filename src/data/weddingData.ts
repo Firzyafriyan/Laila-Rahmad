@@ -53,7 +53,7 @@ export const WEDDING_DATA = {
   highlightDates: "10 & 15 . 12 . 2026",
   akadTargetIso: "2026-12-10T18:00:00+07:00",
   resepsiTargetIso: "2026-12-15T09:00:00+07:00",
-  audioUrl: "/audio/wedding-ambient.wav",
+  audioUrl: "/audio/asmalibrasi.mp3",
   quote: {
     text: "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”",
     source: "Q.S. Ar-Rum : 21",
