@@ -8,13 +8,13 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
 
 <section id="hero" class="relative bg-[#F5F8FC]">
   <!-- Hero Photo Banner: background foto pengantin + ornamen floral + card arch di tengah -->
-  <div class="relative overflow-hidden bg-[#13294B] px-6 pt-9 pb-8 text-center">
+  <div class="relative overflow-hidden bg-[#13294B] px-6 pt-12 pb-8 text-center">
     <!-- Background Foto Pengantin (lembut agar card utama di tengah tetap menonjol) -->
     <img
       src="/images/couple-close.jpg"
       alt=""
       data-parallax="0.12"
-      class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-[50%_22%] opacity-45 blur-[2px] transition-transform duration-300 ease-out"
+      class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-45 blur-[2px] transition-transform duration-300 ease-out"
     />
 
     <!-- Gradient navy lembut untuk nuansa biru elegan dan keterbacaan teks -->
@@ -42,14 +42,14 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
             <img
               src="/images/couple-close.jpg"
               alt="Lailatul Fitria & Rahmad Dony Suliyanto"
-              class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105"
+              class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
           </div>
         </div>
 
-        <h2 class="font-serif text-[2.85rem] font-semibold leading-[1.08] tracking-wide text-white drop-shadow-[0_3px_14px_rgba(8,18,36,0.75)]">
+        <h2 class="font-wedding text-[3.35rem] leading-[1.12] font-normal tracking-wide text-white drop-shadow-[0_3px_14px_rgba(8,18,36,0.75)]">
           {WEDDING_DATA.bride.shortName}
-          <span class="mx-2 font-normal italic text-[#A7C7E7]">&amp;</span>
+          <span class="mx-2 text-[#A7C7E7]">&amp;</span>
           {WEDDING_DATA.groom.shortName}
         </h2>
 

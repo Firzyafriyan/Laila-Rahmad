@@ -4,46 +4,46 @@ import FloatingPetals from "./FloatingPetals.astro";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 ---
 
-<aside class="relative hidden lg:flex lg:flex-1 lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-center lg:justify-center lg:overflow-hidden lg:border-r lg:border-white/10 lg:bg-[#13294B] lg:px-12 lg:text-center lg:text-white">
+<aside class="relative hidden lg:flex lg:flex-1 lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-center lg:overflow-y-auto lg:overflow-x-hidden lg:border-r lg:border-white/10 lg:bg-[#13294B] lg:px-12 lg:py-8 lg:text-center lg:text-white">
   <img
     src="/images/cover-blue-botanical.jpg"
     alt=""
-    class="absolute inset-0 h-full w-full object-cover object-center opacity-85"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85"
   />
-  <div class="absolute inset-0 bg-gradient-to-b from-[#0D1E38]/70 via-[#13294B]/60 to-[#0B192E]/85"></div>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D1E38]/70 via-[#13294B]/60 to-[#0B192E]/85"></div>
   <FloatingPetals tone="light" />
 
-  <div class="relative z-10 flex max-w-lg flex-col items-center">
+  <div class="relative z-10 my-auto flex max-w-lg flex-col items-center pt-4">
     <div class="animate-gentle-float">
-      <div class="relative mx-auto h-56 w-44 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/75 bg-[#0F2340] p-1.5 shadow-[0_18px_46px_rgba(5,12,26,0.55)]">
+      <div class="relative mx-auto h-48 w-40 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/75 bg-[#0F2340] p-1.5 shadow-[0_18px_46px_rgba(5,12,26,0.55)]">
         <img
           src="/images/couple-close.jpg"
           alt="Laila & Rahmad"
-          class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-[50%_20%]"
+          class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-top"
         />
       </div>
     </div>
 
-    <p class="mt-7 text-xs font-medium uppercase tracking-[0.36em] text-[#DCE8F5]">
+    <p class="mt-5 text-xs font-medium uppercase tracking-[0.36em] text-[#DCE8F5]">
       The Wedding of
     </p>
 
-    <h2 class="mt-2 font-serif text-6xl font-semibold tracking-wide text-white">
+    <h2 class="mt-2 font-wedding text-6xl font-normal tracking-wide text-white">
       {WEDDING_DATA.bride.shortName}{" "}
-      <span class="italic font-normal text-[#E6CFA3]">&amp;</span>{" "}
+      <span class="text-[#E6CFA3]">&amp;</span>{" "}
       {WEDDING_DATA.groom.shortName}
     </h2>
 
-    <p class="mt-2 text-xs font-medium uppercase tracking-[0.26em] text-[#E6CFA3]">
+    <p class="mt-1.5 text-xs font-medium uppercase tracking-[0.26em] text-[#E6CFA3]">
       {WEDDING_DATA.highlightDates}
     </p>
 
     <OrnamentalDivider light />
 
-    <blockquote class="mt-2 max-w-md font-serif text-lg italic leading-relaxed text-[#EBF2FA]/90">
+    <blockquote class="mt-1 max-w-md font-serif text-base italic leading-relaxed text-[#EBF2FA]/90">
       {WEDDING_DATA.quote.text}
     </blockquote>
-    <p class="mt-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#E6CFA3]">
+    <p class="mt-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#E6CFA3]">
       ({WEDDING_DATA.quote.source})
     </p>
   </div>

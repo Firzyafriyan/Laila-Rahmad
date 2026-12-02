@@ -8,24 +8,24 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
 <div
   id="cover-gate"
   aria-hidden="false"
-  class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#13294B] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
+  class="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto overflow-x-hidden bg-[#13294B] transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
   style="height: calc(var(--vh, 1vh) * 100);"
 >
   <img
     src="/images/cover-blue-botanical.jpg"
     alt=""
-    class="absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-90 transition-transform duration-[2000ms]"
+    class="pointer-events-none fixed inset-0 h-full w-full scale-105 object-cover object-center opacity-90 transition-transform duration-[2000ms]"
   />
-  <div class="absolute inset-0 bg-gradient-to-b from-[#0E1F3A]/65 via-[#13294B]/55 to-[#0B1A31]/85"></div>
+  <div class="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#0E1F3A]/65 via-[#13294B]/55 to-[#0B1A31]/85"></div>
   <FloatingPetals tone="light" />
 
-  <div class="relative z-10 mx-auto flex w-full max-w-md flex-col items-center px-7 py-8 text-center text-white">
+  <div class="relative z-10 mx-auto my-auto flex w-full max-w-md flex-col items-center px-7 pt-10 pb-8 text-center text-white">
     <div class="animate-cover-1 animate-gentle-float mb-4">
       <div class="relative mx-auto h-40 w-32 overflow-hidden rounded-t-full rounded-b-2xl border-2 border-[#E6CFA3]/75 bg-[#0F2340] p-1 shadow-[0_14px_38px_rgba(6,14,28,0.55)]">
         <img
           src="/images/couple-close.jpg"
           alt="Laila & Rahmad"
-          class="h-full w-full rounded-t-full rounded-b-xl object-cover object-[50%_20%]"
+          class="h-full w-full rounded-t-full rounded-b-xl object-cover object-top"
         />
       </div>
     </div>
@@ -35,9 +35,9 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
         The Wedding of
       </p>
 
-      <h1 class="mt-2.5 font-serif text-5xl font-semibold tracking-wide text-white sm:text-[3.35rem]">
+      <h1 class="mt-2 font-wedding text-[3.25rem] leading-tight font-normal tracking-wide text-white sm:text-6xl">
         {WEDDING_DATA.bride.shortName}{" "}
-        <span class="italic font-normal text-[#E6CFA3]">&amp;</span>{" "}
+        <span class="text-[#E6CFA3]">&amp;</span>{" "}
         {WEDDING_DATA.groom.shortName}
       </h1>
 
