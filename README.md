@@ -1,51 +1,66 @@
-# 💍 The Wedding of Laila & Rahmad
+<div align="center">
 
-[![Astro](https://img.shields.io/badge/Astro-7.4.14-FF5D01?logo=astro&logoColor=white)](https://astro.build/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2.2-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-Private-2D3748)]()
+# 💍 Laila & Rahmad
 
-> ✨ **Undangan Pernikahan Digital** yang elegan, responsif, dan personal dengan nuansa *Blue Editorial & Floral*. Dirancang khusus untuk pengalaman *mobile-first* yang mulus, lengkap dengan musik latar, RSVP, dan amplop digital.
+**Website Undangan Pernikahan Digital yang Elegan, Cepat, dan Responsif**
+
+[![Astro](https://img.shields.io/badge/Astro-Static%20Site-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![CSS3](https://img.shields.io/badge/CSS-Custom%20Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/id/docs/Web/CSS)
+[![License](https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge)](LICENSE)
+
+</div>
 
 ---
 
-## 🌟 Tautan Penting
+## 🎯 Tentang Proyek Ini
 
-- 🚀 **Live Preview / Demo**: [Segera Hadir](#) *(Ganti dengan URL deployment Anda, misal: Vercel/Netlify)*
-- 📋 **Product Requirements Document (PRD)**: [PRD.md](./PRD.md)
-- 💬 **Tes Personalisasi Tamu**: Tambahkan `?to=Nama%20Tamu` di akhir URL (Contoh: `?to=Mbak%20Ella`)
+**Laila-Rahmad** adalah website undangan pernikahan digital yang dirancang khusus untuk pasangan **Laila & Rahmad**. Website ini menghadirkan pengalaman undangan yang modern, elegan, dan mudah diakses oleh para tamu dari mana saja, kapan saja.
+
+Dibangun dengan arsitektur **Static Site Generation (SSG)** menggunakan **Astro** dan **TypeScript**, website ini menghasilkan output HTML murni yang sangat ringan, cepat dimuat, dan ramah SEO. Desain mengusung **tema biru elegan** yang memberikan kesan tenang, romantis, dan profesional.
 
 ---
 
 ## ✨ Fitur Utama
 
-- 📱 **Mobile-First & Split-Screen Desktop**: Tampilan optimal di smartphone (WhatsApp/Instagram in-app) dan elegan di layar desktop.
-- 🎵 **Musik Latar Otomatis**: Berputar halus setelah interaksi "Buka Undangan" dengan kontrol *floating* play/pause.
-- 🎯 **Personalisasi Tamu**: Mendukung parameter URL `?to=` untuk menyapa tamu secara personal dan mengisi otomatis form RSVP.
-- 💌 **RSVP & Ucapan**: Formulir konfirmasi kehadiran dan buku tamu yang interaktif.
-- 💳 **Amplop Digital (Cashless)**: Fitur *one-tap copy* untuk nomor rekening Bank Mandiri dan ShopeePay.
-- 🗺️ **Navigasi Lokasi**: Integrasi langsung dengan Google Maps untuk lokasi Akad dan Resepsi.
-- ⚡ **Performa Tinggi**: Dibangun dengan Astro (*Zero-JS by default*) untuk *first load* yang sangat cepat di jaringan seluler.
+| Fitur | Deskripsi |
+|---------|-------------|
+| 💙 **Tema Biru Elegan** | Palet warna biru yang menawan, menciptakan suasana romantis dan classy untuk acara pernikahan. |
+| ⚡ **Performa Maksimal** | Output statis murni dari Astro, memastikan *loading time* yang sangat cepat bahkan di koneksi lambat. |
+| 📱 **Fully Responsive** | Tampilan optimal di semua perangkat, dari smartphone hingga desktop. |
+| 🗺️ **Detail Acara Lengkap** | Informasi waktu, lokasi, dan rundown acara pernikahan yang jelas dan mudah dibaca. |
+| 💌 **RSVP & Ucapan** | *(Jika ada)* Formulir konfirmasi kehadiran dan buku tamu digital untuk ucapan dari para tamu. |
+| 🎵 **Galeri Foto** | *(Jika ada)* Menampilkan momen-momen indah pasangan sebelum hari H. |
+| 🎨 **Animasi Halus** | Transisi dan efek scroll yang memperkaya pengalaman pengguna tanpa mengorbankan performa. |
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
-| Kategori | Teknologi |
-| :--- | :--- |
-| **Framework** | [Astro](https://astro.build/) (v7.4.14) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) (v4.2.2) |
-| **Bahasa** | [TypeScript](https://www.typescriptlang.org/) (v5.7.2) |
-| **Ikon** | [Lucide Icons](https://lucide.dev/) |
-| **Deployment** | Vercel / Netlify *(disarankan)* |
+| Komponen | Teknologi | Deskripsi |
+| :--- | :--- | :--- |
+| **Framework** | [Astro](https://astro.build/) | Static Site Generator tercepat dengan *zero JS by default* |
+| **Bahasa** | [TypeScript](https://www.typescriptlang.org/) | Type-safety untuk data & komponen |
+| **Styling** | CSS Kustom | Desain tema biru yang unik dan personal |
+| **Dokumentasi** | PRD (Product Requirements Document) | Spesifikasi kebutuhan produk yang terstruktur |
 
 ---
 
-## 🚀 Memulai (Getting Started)
+## 📂 Struktur Proyek
 
-Ikuti langkah-langkah berikut untuk menjalankan proyek ini di lingkungan lokal Anda:
-
-### 1. Clone Repositori
-```bash
-git clone https://github.com/Firzyafriyan/Laila-Rahmad.git
-cd Laila-Rahmad
+```text
+Laila-Rahmad/
+├── public/                 # Aset statis (gambar pasangan, favicon, musik latar, fonts)
+├── src/
+│   ├── components/         # Komponen UI modular (Hero, Couple, Event, Gallery, RSVP, Footer)
+│   ├── layouts/
+│   │   └── Base.astro      # Shell HTML utama, meta tags SEO, dan global styles
+│   ├── pages/
+│   │   └── index.astro     # Halaman utama undangan
+│   └── styles/
+│       └── global.css      # Design tokens (tema biru) dan utilitas CSS
+├── PRD.md                  # 📋 Product Requirements Document (spesifikasi fitur & kebutuhan)
+├── astro.config.mjs        # Konfigurasi Astro & integrasi
+├── package.json            # Dependensi dan skrip npm
+├── tsconfig.json           # Konfigurasi TypeScript
+└── README.md               # Dokumentasi utama ini
