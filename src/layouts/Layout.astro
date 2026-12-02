@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import { WEDDING_DATA } from "../data/weddingData";
 
@@ -60,5 +61,6 @@ const ogImageUrl = new URL("/images/couple-close.jpg", siteBase).toString();
   </head>
   <body class="bg-[#0D1E38] text-[#1B2A4A] antialiased selection:bg-[#2B4C7E] selection:text-white">
     <slot />
+    <Analytics />
   </body>
 </html>

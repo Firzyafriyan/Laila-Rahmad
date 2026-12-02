@@ -16,6 +16,7 @@
     "@neon/env": "^2.1.16",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.14",
     "tailwindcss": "^4.2.2"
   },
