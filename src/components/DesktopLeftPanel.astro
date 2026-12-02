@@ -3,7 +3,7 @@ import { WEDDING_DATA } from "../data/weddingData";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 ---
 
-<aside class="relative hidden lg:flex lg:flex-1 lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-center lg:overflow-y-auto lg:overflow-x-hidden lg:border-r lg:border-white/10 lg:bg-[#13294B] lg:px-12 lg:py-8 lg:text-center lg:text-white">
+<aside class="relative hidden lg:block lg:flex-1 lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden lg:border-r lg:border-white/10 lg:bg-[#13294B] lg:text-center lg:text-white">
   <img
     src="/images/cover-blue-botanical.jpg"
     alt=""
@@ -11,38 +11,40 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
   />
   <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D1E38]/70 via-[#13294B]/60 to-[#0B192E]/85"></div>
 
-  <div class="relative z-10 my-auto flex max-w-lg flex-col items-center pt-4">
-    <div class="animate-gentle-float">
-      <div class="relative mx-auto h-48 w-40 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/75 bg-[#0F2340] p-1.5 shadow-[0_18px_46px_rgba(5,12,26,0.55)]">
-        <img
-          src="/images/couple-close.jpg"
-          alt="Laila & Rahmad"
-          class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-top"
-        />
+  <div class="relative z-10 flex h-full w-full flex-col items-center overflow-y-auto px-10 py-6">
+    <div class="my-auto flex max-w-lg flex-col items-center py-2">
+      <div class="animate-gentle-float">
+        <div class="relative mx-auto h-44 w-36 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/75 bg-[#0F2340] p-1.5 shadow-[0_18px_46px_rgba(5,12,26,0.55)]">
+          <img
+            src="/images/couple-close.jpg"
+            alt="Laila & Rahmad"
+            class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-top"
+          />
+        </div>
       </div>
+
+      <p class="mt-4 text-xs font-medium uppercase tracking-[0.36em] text-[#DCE8F5]">
+        The Wedding of
+      </p>
+
+      <h2 class="mt-1.5 font-wedding text-[3.4rem] leading-tight font-normal tracking-wide text-white">
+        {WEDDING_DATA.bride.shortName}{" "}
+        <span class="text-[#E6CFA3]">&amp;</span>{" "}
+        {WEDDING_DATA.groom.shortName}
+      </h2>
+
+      <p class="mt-1 text-xs font-medium uppercase tracking-[0.26em] text-[#E6CFA3]">
+        {WEDDING_DATA.highlightDates}
+      </p>
+
+      <OrnamentalDivider light />
+
+      <blockquote class="mt-1 max-w-md font-serif text-[15px] italic leading-relaxed text-[#EBF2FA]/90">
+        {WEDDING_DATA.quote.text}
+      </blockquote>
+      <p class="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#E6CFA3]">
+        ({WEDDING_DATA.quote.source})
+      </p>
     </div>
-
-    <p class="mt-5 text-xs font-medium uppercase tracking-[0.36em] text-[#DCE8F5]">
-      The Wedding of
-    </p>
-
-    <h2 class="mt-2 font-wedding text-6xl font-normal tracking-wide text-white">
-      {WEDDING_DATA.bride.shortName}{" "}
-      <span class="text-[#E6CFA3]">&amp;</span>{" "}
-      {WEDDING_DATA.groom.shortName}
-    </h2>
-
-    <p class="mt-1.5 text-xs font-medium uppercase tracking-[0.26em] text-[#E6CFA3]">
-      {WEDDING_DATA.highlightDates}
-    </p>
-
-    <OrnamentalDivider light />
-
-    <blockquote class="mt-1 max-w-md font-serif text-base italic leading-relaxed text-[#EBF2FA]/90">
-      {WEDDING_DATA.quote.text}
-    </blockquote>
-    <p class="mt-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#E6CFA3]">
-      ({WEDDING_DATA.quote.source})
-    </p>
   </div>
 </aside>

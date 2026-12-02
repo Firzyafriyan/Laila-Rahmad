@@ -1,0 +1,267 @@
+---
+import {
+  ArrowLeft,
+  Copy,
+  Lock,
+  Plus,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Users,
+} from "@lucide/astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Admin Link Tamu — Laila & Rahmad" noIndex>
+  <!-- Access Password Lock Gate -->
+  <div
+    id="admin-pin-gate"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1E38] px-5"
+  >
+    <div class="w-full max-w-sm rounded-3xl border border-[#5B82B2]/35 bg-white p-7 text-center text-[#13294B] shadow-2xl">
+      <Lock class="mx-auto mb-3 h-7 w-7 text-[#2B4C7E]" />
+      <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5B82B2]">
+        Area Khusus Admin
+      </p>
+      <h1 class="mt-1 font-wedding text-4xl font-normal text-[#13294B]">
+        Laila &amp; Rahmad
+      </h1>
+      <p class="mt-2 text-xs text-[#526583]">
+        Masukkan sandi akses untuk membuka generator link undangan tamu.
+      </p>
+
+      <form id="admin-pin-form" class="mt-5 space-y-3">
+        <input
+          id="admin-pin-input"
+          type="password"
+          autocomplete="off"
+          placeholder="Masukkan Sandi Admin"
+          class="w-full rounded-xl border border-[#5B82B2]/35 bg-[#F8FBFF] px-4 py-3 text-center text-sm font-semibold tracking-wider text-[#13294B] outline-none transition focus:border-[#2B4C7E] focus:ring-2 focus:ring-[#2B4C7E]/15"
+        />
+
+        <p id="admin-pin-error" class="hidden text-xs font-medium text-rose-600">
+          Sandi salah. Silakan coba lagi.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full cursor-pointer rounded-full bg-[#13294B] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#2B4C7E]"
+        >
+          Buka Panel Admin
+        </button>
+      </form>
+
+      <a
+        href="/"
+        class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#526583] hover:text-[#13294B]"
+      >
+        <ArrowLeft class="h-3.5 w-3.5" />
+        <span>Kembali ke Undangan</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Admin Workspace -->
+  <div id="admin-workspace" class="hidden min-h-screen bg-[#F5F8FC] px-4 py-8 text-[#1B2A4A]">
+    <div class="mx-auto max-w-2xl space-y-6">
+      <header class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#5B82B2]/25 bg-white px-6 py-5 shadow-xs">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#2B4C7E]">
+            <ShieldCheck class="h-4 w-4 text-[#C9A96E]" />
+            <span>Admin Undangan</span>
+          </div>
+          <h1 class="mt-1 font-wedding text-4xl font-normal text-[#13294B]">
+            Dashboard Tamu &amp; Link
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#2B4C7E]/30 bg-[#F5F8FC] px-4 py-2 text-xs font-semibold text-[#13294B] transition hover:bg-[#E8F0F8]"
+          >
+            <ArrowLeft class="h-3.5 w-3.5" />
+            <span>Lihat Undangan</span>
+          </a>
+          <button
+            id="admin-lock-btn"
+            type="button"
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#13294B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2B4C7E]"
+          >
+            <Lock class="h-3.5 w-3.5 text-[#E6CFA3]" />
+            <span>Kunci</span>
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="admin-db-warning"
+        class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-xs leading-relaxed text-amber-900"
+      >
+        <strong class="font-semibold">Database Neon belum terhubung:</strong> Tambahkan
+        environment variable <code>DATABASE_URL</code> dari dashboard Neon ke file
+        <code>.env</code> (lokal) atau <strong>Vercel Project Settings → Environment Variables</strong>,
+        lalu refresh halaman ini agar daftar tamu tersimpan permanen.
+      </div>
+
+      <!-- Input Tamu Baru -->
+      <section class="space-y-5 rounded-3xl border border-[#5B82B2]/25 bg-white p-6 shadow-xs">
+        <div>
+          <label for="admin-base-url" class="block text-xs font-semibold text-[#13294B]">
+            Domain / URL Undangan
+          </label>
+          <input
+            id="admin-base-url"
+            type="url"
+            placeholder="https://lailarahmad.vercel.app"
+            class="mt-1.5 w-full rounded-xl border border-[#5B82B2]/30 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#2B4C7E]"
+          />
+          <p class="mt-1 text-[11px] text-[#526583]">
+            Otomatis mengikuti domain saat ini; bisa diubah manual bila perlu.
+          </p>
+        </div>
+
+        <form id="admin-add-guest-form" class="space-y-4">
+          <div>
+            <span class="block text-xs font-semibold text-[#13294B]">
+              Kategori Tamu &amp; Template WhatsApp
+            </span>
+            <div class="mt-1.5 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                data-mode="resepsi"
+                class="template-mode-btn cursor-pointer rounded-xl border border-[#13294B] bg-[#13294B] px-3 py-2 text-xs font-semibold text-white shadow-xs transition"
+              >
+                Tamu Resepsi
+              </button>
+              <button
+                type="button"
+                data-mode="akad_resepsi"
+                class="template-mode-btn cursor-pointer rounded-xl border border-[#5B82B2]/30 bg-[#F8FBFF] px-3 py-2 text-xs font-semibold text-[#526583] transition hover:border-[#2B4C7E]"
+              >
+                Tamu Akad &amp; Resepsi
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="admin-guests-input" class="block text-xs font-semibold text-[#13294B]">
+              Tambah Nama Tamu (1 nama per baris — bisa satuan atau banyak sekaligus)
+            </label>
+            <textarea
+              id="admin-guests-input"
+              rows="3"
+              placeholder={"Contoh:\nMbak Ella\nBapak Budi & Keluarga\nMas Andi"}
+              class="mt-1.5 w-full rounded-xl border border-[#5B82B2]/30 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#2B4C7E]"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p id="admin-add-feedback" class="text-xs font-medium text-[#1E6B43]"></p>
+            <button
+              type="submit"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#13294B] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#2B4C7E]"
+            >
+              <Plus class="h-4 w-4 text-[#E6CFA3]" />
+              <span>Tambah &amp; Generate Link</span>
+            </button>
+          </div>
+        </form>
+
+        <details class="rounded-2xl border border-[#5B82B2]/20 bg-[#F8FBFF] p-4">
+          <summary class="cursor-pointer text-xs font-semibold text-[#13294B]">
+            Edit Template Pesan WhatsApp (Opsional)
+          </summary>
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="admin-wa-template" class="text-[11px] font-medium text-[#526583]">
+                Gunakan <code>{"{nama}"}</code> untuk nama tamu &amp; <code>{"{link}"}</code> untuk URL
+              </label>
+              <button
+                id="admin-reset-template-btn"
+                type="button"
+                class="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#2B4C7E] hover:underline"
+              >
+                <RotateCcw class="h-3 w-3" />
+                <span>Reset Default</span>
+              </button>
+            </div>
+            <textarea
+              id="admin-wa-template"
+              rows="6"
+              class="w-full rounded-xl border border-[#5B82B2]/30 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#13294B] outline-none focus:border-[#2B4C7E]"
+            ></textarea>
+          </div>
+        </details>
+      </section>
+
+      <!-- Daftar Data Tamu Tersimpan -->
+      <section class="space-y-4 rounded-3xl border border-[#5B82B2]/25 bg-white p-6 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <Users class="h-4 w-4 text-[#2B4C7E]" />
+            <h2 class="text-sm font-bold text-[#13294B]">Daftar Tamu Sudah Digenerate</h2>
+            <span
+              id="admin-guest-stats"
+              class="rounded-full bg-[#E8F0F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#2B4C7E]"
+            >
+              0 Tamu • 0 Terkirim
+            </span>
+          </div>
+
+          <button
+            id="admin-copy-all-btn"
+            type="button"
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#2B4C7E]/30 bg-[#F5F8FC] px-3.5 py-1.5 text-xs font-semibold text-[#13294B] hover:bg-[#E8F0F8]"
+          >
+            <Copy class="h-3.5 w-3.5" />
+            <span>Salin Semua Link</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative flex-1">
+            <Search class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#6E819D]" />
+            <input
+              id="admin-search-input"
+              type="search"
+              placeholder="Cari nama tamu..."
+              class="w-full rounded-xl border border-[#5B82B2]/30 bg-[#F8FBFF] py-2 pr-3 pl-8 text-xs text-[#13294B] outline-none focus:border-[#2B4C7E]"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-filter="all"
+              class="guest-filter-btn cursor-pointer rounded-full bg-[#13294B] px-3 py-1.5 text-[11px] font-semibold text-white transition"
+            >
+              Semua
+            </button>
+            <button
+              type="button"
+              data-filter="pending"
+              class="guest-filter-btn cursor-pointer rounded-full border border-[#5B82B2]/30 bg-[#F8FBFF] px-3 py-1.5 text-[11px] font-semibold text-[#526583] transition"
+            >
+              Belum Dikirim
+            </button>
+            <button
+              type="button"
+              data-filter="sent"
+              class="guest-filter-btn cursor-pointer rounded-full border border-[#5B82B2]/30 bg-[#F8FBFF] px-3 py-1.5 text-[11px] font-semibold text-[#526583] transition"
+            >
+              Terkirim
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-results-list" class="space-y-3"></div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { initAdminPage } from "../scripts/admin";
+  initAdminPage();
+</script>

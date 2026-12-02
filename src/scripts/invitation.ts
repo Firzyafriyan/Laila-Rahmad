@@ -1,4 +1,4 @@
-import { INITIAL_WISHES, WEDDING_DATA, type WishItem } from "../data/weddingData";
+import { WEDDING_DATA, type WishItem } from "../data/weddingData";
 import {
   copyToClipboard,
   formatNowTimestamp,
@@ -76,7 +76,44 @@ function initCoverAndAudio(guestName: string): void {
   window.addEventListener("focus", resumeAudio);
 }
 
-/** Observes [data-reveal] elements, active nav pills, and lightweight scroll parallax. */
+/** Smoothly scrolls to a target element with cubic ease-in-out at 60fps+. */
+function smoothScrollTo(target: HTMLElement, duration = 900, onComplete?: () => void): void {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targetTop = Math.max(
+    0,
+    target.getBoundingClientRect().top + window.scrollY - 24
+  );
+
+  if (prefersReduced) {
+    window.scrollTo({ top: targetTop, behavior: "instant" });
+    onComplete?.();
+    return;
+  }
+
+  const startY = window.scrollY;
+  const distance = targetTop - startY;
+  const startTime = performance.now();
+
+  const easeInOutCubic = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now: number) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    const eased = easeInOutCubic(progress);
+    window.scrollTo({ top: startY + distance * eased, behavior: "instant" });
+
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    } else {
+      onComplete?.();
+    }
+  };
+
+  window.requestAnimationFrame(step);
+}
+
+/** Observes [data-reveal] elements, active nav pills, smooth anchor jumps, and lightweight scroll parallax. */
 function initScrollAnimations(): void {
   const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
   const revealObserver = new IntersectionObserver(
@@ -88,16 +125,26 @@ function initScrollAnimations(): void {
         }
       }
     },
-    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -16px 0px" }
   );
 
   for (const el of revealEls) {
     revealObserver.observe(el);
   }
 
-  // Active nav highlight
+  // Active nav highlight & silky smooth scroll for bottom nav links
   const sections = document.querySelectorAll<HTMLElement>("main section[id]");
-  const navPills = document.querySelectorAll<HTMLElement>("[data-nav-target]");
+  const navPills = document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]");
+
+  for (const pill of navPills) {
+    pill.addEventListener("click", (e) => {
+      const targetId = pill.dataset.navTarget;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+      e.preventDefault();
+      smoothScrollTo(targetEl, 850);
+    });
+  }
 
   const navObserver = new IntersectionObserver(
     (entries) => {
@@ -142,22 +189,41 @@ function initScrollAnimations(): void {
   }
 }
 
-/** Updates countdown tiles every second with subtle digit-pop animation. */
+/** Updates countdown tiles every second and smoothly scrolls to the target event card on click. */
 function initCountdown(): void {
   const daysEl = document.getElementById("cd-days");
   const hoursEl = document.getElementById("cd-hours");
   const minutesEl = document.getElementById("cd-minutes");
   const secondsEl = document.getElementById("cd-seconds");
   const targetLabelEl = document.getElementById("cd-target-label");
+  const jumpLinks = document.querySelectorAll<HTMLAnchorElement>("[data-countdown-jump]");
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+  let activeTargetId = "acara-akad";
+
+  for (const link of jumpLinks) {
+    link.addEventListener("click", (e) => {
+      const targetEl = document.getElementById(activeTargetId) ?? document.getElementById("acara");
+      if (!targetEl) return;
+      e.preventDefault();
+      smoothScrollTo(targetEl, 950, () => {
+        const card = targetEl.querySelector<HTMLElement>(".event-card") ?? targetEl;
+        card.classList.remove("event-focus-glow");
+        window.requestAnimationFrame(() => {
+          card.classList.add("event-focus-glow");
+        });
+      });
+    });
+  }
 
   const updateDigit = (el: HTMLElement, nextVal: string) => {
     if (el.textContent === nextVal) return;
     el.textContent = nextVal;
     el.classList.remove("digit-pop");
-    void el.offsetWidth; // trigger CSS keyframe restart
-    el.classList.add("digit-pop");
+    window.requestAnimationFrame(() => {
+      el.classList.add("digit-pop");
+    });
   };
 
   const tick = () => {
@@ -167,10 +233,16 @@ function initCountdown(): void {
 
     let targetMs = akadMs;
     let label = "Menuju Akad Nikah — 10 Desember 2026";
+    activeTargetId = "acara-akad";
 
     if (now >= akadMs && now < resepsiMs) {
       targetMs = resepsiMs;
       label = "Menuju Resepsi — 15 Desember 2026";
+      activeTargetId = "acara-resepsi";
+    }
+
+    for (const link of jumpLinks) {
+      link.setAttribute("href", `#${activeTargetId}`);
     }
 
     const diff = targetMs - now;
@@ -262,19 +334,24 @@ function initRsvp(guestName: string): void {
 
   let selectedAttendance: "Hadir" | "Tidak Hadir" = "Hadir";
   let currentPage = 1;
+  let useServerDb = false;
+  let isLoadingWishes = true;
+  let wishes: WishItem[] = [];
 
-  let wishes: WishItem[] = [...INITIAL_WISHES];
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved) as WishItem[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        wishes = parsed;
+  const loadLocalWishes = (): WishItem[] => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as WishItem[];
+        if (Array.isArray(parsed)) {
+          return parsed.filter((w) => !String(w.id).startsWith("seed-"));
+        }
       }
+    } catch {
+      // ignore storage read errors
     }
-  } catch {
-    // ignore storage read errors
-  }
+    return [];
+  };
 
   const syncAttendanceButtons = () => {
     for (const btn of attendanceBtns) {
@@ -348,12 +425,26 @@ function initRsvp(guestName: string): void {
     }
 
     listEl.replaceChildren();
-    const slice = wishes.slice(
-      (currentPage - 1) * ITEMS_PER_PAGE,
-      currentPage * ITEMS_PER_PAGE
-    );
-    for (const item of slice) {
-      listEl.appendChild(createWishCard(item));
+    if (isLoadingWishes) {
+      const loading = document.createElement("p");
+      loading.className =
+        "rounded-2xl border border-[#5B82B2]/20 bg-white/85 p-5 text-center text-xs text-[#526583]";
+      loading.textContent = "Memuat ucapan & doa restu...";
+      listEl.appendChild(loading);
+    } else if (wishes.length === 0) {
+      const empty = document.createElement("p");
+      empty.className =
+        "rounded-2xl border border-dashed border-[#5B82B2]/30 bg-white/85 p-5 text-center text-xs text-[#526583]";
+      empty.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa restu!";
+      listEl.appendChild(empty);
+    } else {
+      const slice = wishes.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+      );
+      for (const item of slice) {
+        listEl.appendChild(createWishCard(item));
+      }
     }
 
     if (paginationEl) {
@@ -378,7 +469,7 @@ function initRsvp(guestName: string): void {
     renderWishes();
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const cleanName = nameInput.value.trim();
     const cleanMessage = messageInput.value.trim();
@@ -389,6 +480,35 @@ function initRsvp(guestName: string): void {
     }
 
     errorEl?.classList.add("hidden");
+
+    if (useServerDb) {
+      try {
+        const res = await fetch("/api/wishes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: cleanName,
+            attendance: selectedAttendance,
+            message: cleanMessage,
+          }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { wish?: WishItem };
+          if (data.wish) {
+            wishes = [data.wish, ...wishes];
+          }
+          messageInput.value = "";
+          currentPage = 1;
+          renderWishes();
+          successEl?.classList.remove("hidden");
+          window.setTimeout(() => successEl?.classList.add("hidden"), 3000);
+          return;
+        }
+      } catch {
+        // fallback below if network error
+      }
+    }
+
     const newWish: WishItem = {
       id: `wish-${Date.now()}`,
       name: cleanName,
@@ -413,67 +533,24 @@ function initRsvp(guestName: string): void {
   });
 
   renderWishes();
-}
 
-/** Handles the Guest Link Generator modal in the footer. */
-function initGuestLinkModal(): void {
-  const modal = document.getElementById("guest-link-modal");
-  const openBtn = document.getElementById("open-link-modal-btn");
-  const closeBtn = document.getElementById("close-link-modal-btn");
-  const input = document.getElementById("guest-link-input") as HTMLInputElement | null;
-  const preview = document.getElementById("guest-link-preview");
-  const copyUrlBtn = document.getElementById("copy-guest-url-btn");
-  const copyUrlLabel = document.getElementById("copy-guest-url-label");
-  const copyWaBtn = document.getElementById("copy-guest-wa-btn");
-  const copyWaLabel = document.getElementById("copy-guest-wa-label");
-
-  if (!modal || !input || !preview) return;
-
-  const buildLinks = () => {
-    const clean = input.value.trim() || "Tamu Undangan";
-    const url = `${window.location.origin}/?to=${encodeURIComponent(clean)}`;
-    const waText = `Assalamu'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${clean}* untuk menghadiri acara pernikahan kami:\n\n*Lailatul Fitria & Rahmad Dony Suliyanto*\n\nInfo lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.`;
-    return { url, waText };
-  };
-
-  const updatePreview = () => {
-    preview.textContent = buildLinks().url;
-  };
-
-  openBtn?.addEventListener("click", () => {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    modal.setAttribute("aria-hidden", "false");
-    updatePreview();
-  });
-
-  closeBtn?.addEventListener("click", () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    modal.setAttribute("aria-hidden", "true");
-  });
-
-  input.addEventListener("input", updatePreview);
-
-  copyUrlBtn?.addEventListener("click", async () => {
-    const ok = await copyToClipboard(buildLinks().url);
-    if (ok && copyUrlLabel) {
-      copyUrlLabel.textContent = "Link Tersalin";
-      window.setTimeout(() => {
-        copyUrlLabel.textContent = "Salin Link";
-      }, 2000);
-    }
-  });
-
-  copyWaBtn?.addEventListener("click", async () => {
-    const ok = await copyToClipboard(buildLinks().waText);
-    if (ok && copyWaLabel) {
-      copyWaLabel.textContent = "Teks Tersalin";
-      window.setTimeout(() => {
-        copyWaLabel.textContent = "Salin Teks WA";
-      }, 2000);
-    }
-  });
+  void fetch("/api/wishes")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: { configured?: boolean; wishes?: WishItem[] } | null) => {
+      isLoadingWishes = false;
+      if (data?.configured && Array.isArray(data.wishes)) {
+        useServerDb = true;
+        wishes = data.wishes;
+      } else {
+        wishes = loadLocalWishes();
+      }
+      renderWishes();
+    })
+    .catch(() => {
+      isLoadingWishes = false;
+      wishes = loadLocalWishes();
+      renderWishes();
+    });
 }
 
 export function initInvitation(): void {
@@ -484,5 +561,4 @@ export function initInvitation(): void {
   initCountdown();
   initDigitalGift();
   initRsvp(guestName);
-  initGuestLinkModal();
 }

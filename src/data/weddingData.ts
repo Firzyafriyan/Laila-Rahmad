@@ -119,30 +119,3 @@ export const WEDDING_DATA = {
   closingMessage:
     "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran serta doa restunya, kami ucapkan terima kasih.",
 };
-
-export const INITIAL_WISHES: WishItem[] = [
-  {
-    id: "seed-1",
-    name: "Mbak Ella",
-    attendance: "Hadir",
-    message:
-      "Happy wedding Laila & Rahmad! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah dan selalu diberikan keberkahan di setiap langkah bersama.",
-    createdAt: "02-12-2026 09:30",
-  },
-  {
-    id: "seed-2",
-    name: "Keluarga Besar Puger",
-    attendance: "Hadir",
-    message:
-      "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Lancar sampai hari H ya Dek Laila & Mas Rahmad.",
-    createdAt: "01-12-2026 19:15",
-  },
-  {
-    id: "seed-3",
-    name: "Sahabat Kampus",
-    attendance: "Tidak Hadir",
-    message:
-      "Mohon maaf belum bisa hadir langsung ke Jember, tapi doa terbaik selalu menyertai pernikahan kalian berdua. Samawa selalu!",
-    createdAt: "01-12-2026 14:20",
-  },
-];

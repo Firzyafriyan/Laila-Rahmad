@@ -23,10 +23,10 @@ Namun, terdapat beberapa bagian penting yang **belum lengkap**, **masih bersifat
 
 ## 1. Fitur Inti & Data Konten yang Belum Lengkap (Mengacu ke `PRD.md`)
 
-### 1.1. Penyimpanan RSVP & Ucapan Masih Lokal (`localStorage`)
-- **Lokasi:** `src/scripts/invitation.ts` (`STORAGE_KEY = "laila_rahmad_wishes_v1"`, `initRsvp`) dan `src/data/weddingData.ts` (`INITIAL_WISHES`).
-- **Temuan:** Ucapan dan konfirmasi kehadiran hanya disimpan di `localStorage` perangkat pengirim dan menggunakan 3 data awal (*seed*) statis (`"Mbak Ella"`, `"Keluarga Besar Puger"`, `"Sahabat Kampus"`).
-- **Dampak:** Ucapan dari satu tamu **tidak terlihat oleh tamu lain**, dan mempelai tidak memiliki rekap data RSVP terpusat secara online (sesuai rekomendasi Opsi A di `PRD.md` bagian 6: Supabase / Firebase Firestore / Vercel KV / Neon Postgres).
+### 1.1. Penyimpanan RSVP & Daftar Tamu (Sudah Terhubung ke Neon Postgres)
+- **Lokasi:** `src/lib/db.ts`, `src/pages/api/wishes.ts`, `src/pages/api/guests.ts`, `src/scripts/invitation.ts`, dan `src/scripts/admin.ts`.
+- **Status:** Sudah terintegrasi dengan **Neon Postgres** (`@neondatabase/serverless` + `@astrojs/vercel`) dengan pembuatan tabel otomatis (`guests`, `wishes`, `admin_settings`).
+- **Tindak Lanjut:** Pastikan environment variable `DATABASE_URL` (dan opsional `ADMIN_PIN`) sudah diisi di **Vercel Environment Variables** (atau `.env` lokal) agar mode database aktif (jika `DATABASE_URL` kosong, RSVP memakai fallback `localStorage`).
 
 ### 1.2. Tautan Google Maps Masih Berupa Pencarian Umum
 - **Lokasi:** `src/data/weddingData.ts` (`events[0].mapsUrl` dan `events[1].mapsUrl`).
@@ -72,20 +72,16 @@ Catatan tambahan:
 
 ## 3. Kekurangan Teknis, SEO, & UX
 
-### 3.1. Meta Tag Open Graph (WhatsApp Preview) Belum Siap Produksi
-- **Lokasi:** `src/layouts/Layout.astro` (baris 32) dan `astro.config.mjs`.
-- **Temuan:**
-  - `<meta property="og:image" content="/images/couple-close.jpg" />` masih memakai **path relatif**, bukan URL absolut (`https://...`), sehingga preview gambar di WhatsApp/Telegram/Facebook berisiko tidak muncul.
-  - `astro.config.mjs` belum memiliki properti `site` untuk membentuk canonical URL dan OG URL absolut.
-  - Belum ada tag `og:url`, `og:image:width`, `og:image:height`, `twitter:card`, dan `<link rel="canonical">`.
+### 3.1. Meta Tag Open Graph (WhatsApp Preview — Sudah Diperbarui)
+- **Lokasi:** `src/layouts/Layout.astro` dan `astro.config.mjs`.
+- **Status:** `site` di `astro.config.mjs` otomatis membaca `SITE_URL` / `VERCEL_PROJECT_PRODUCTION_URL` (fallback `https://lailarahmad.vercel.app`), serta `Layout.astro` sudah menghasilkan `og:image`, `og:image:secure_url`, `og:image:width`, `og:image:height`, `og:url`, `twitter:card`, dan `<link rel="canonical">` absolut.
 
 ### 3.2. Detail UX & Interaksi JavaScript (`src/scripts/invitation.ts`)
-1. **Akses Generator Link Tamu Publik:** Tombol **"Buat Link Tamu (?to=)"** (`#open-link-modal-btn` di `ClosingFooter.astro`) tampil untuk semua tamu undangan di bagian footer, bukan dipisahkan ke halaman khusus admin/mempelai (misalnya `/buat-link` seperti yang disebutkan di PRD bagian 5 poin 5).
-2. **Penutupan Modal Generator Link:** `#guest-link-modal` hanya bisa ditutup via tombol `X` (`#close-link-modal-btn`), belum mendukung tombol `Escape` atau klik area backdrop.
-3. **Feedback Gagal Salin Clipboard:** Pada `initDigitalGift` dan `initGuestLinkModal`, jika `copyToClipboard()` mengembalikan `false`, fungsi langsung `return` tanpa memberi umpan balik/peringatan kepada pengguna.
-4. **Penguncian Scroll & Hash Navigation:** `initCoverAndAudio` hanya mengatur `document.body.style.overflow = "hidden"`, belum mengunci `document.documentElement` dan belum menangani kasus jika pengguna membuka URL dengan hash (misal `/#acara`) sebelum `CoverGate` dibuka.
-5. **Sinkronisasi Highlight Navigasi Bawah:** `CountdownSection.astro` dan `ClosingFooter.astro` tidak memiliki `id` target di `navItems` (`FloatingControls.astro`), sehingga saat pengguna berada di section tersebut, indikator menu aktif di bottom bar tetap bertahan di section sebelumnya.
-6. **Angka Awal RSVP di HTML Statis:** `RsvpSection.astro` menulis nilai awal `2` (`#hadir-count`) dan `1` (`#tidak-hadir-count`) secara hardcoded di HTML yang baru ditimpa setelah JavaScript selesai dieksekusi.
+1. **Generator Link Tamu (Sudah Dipindah ke `/admin`):** Tombol & modal generator link sudah dihapus dari `ClosingFooter.astro` dan dipindahkan ke `src/pages/admin.astro` dengan PIN akses (`PUBLIC_ADMIN_PIN`) serta tag `noindex, nofollow`.
+2. **Feedback Gagal Salin Clipboard:** Pada `initDigitalGift`, jika `copyToClipboard()` mengembalikan `false`, fungsi langsung `return` tanpa memberi umpan balik/peringatan kepada pengguna.
+3. **Penguncian Scroll & Hash Navigation:** `initCoverAndAudio` hanya mengatur `document.body.style.overflow = "hidden"`, belum mengunci `document.documentElement` dan belum menangani kasus jika pengguna membuka URL dengan hash (misal `/#acara`) sebelum `CoverGate` dibuka.
+4. **Sinkronisasi Highlight Navigasi Bawah:** `CountdownSection.astro` dan `ClosingFooter.astro` tidak memiliki `id` target di `navItems` (`FloatingControls.astro`), sehingga saat pengguna berada di section tersebut, indikator menu aktif di bottom bar tetap bertahan di section sebelumnya.
+5. **Angka Awal RSVP di HTML Statis (Sudah Diperbaiki):** `RsvpSection.astro` sudah memakai nilai awal `0` untuk `#hadir-count` dan `#tidak-hadir-count`.
 
 ---
 
@@ -95,23 +91,21 @@ Catatan tambahan:
 2. **Belum Ada Type-Check, Linter, & Test:**
    - `package.json` hanya memiliki script `dev`, `start`, `build`, dan `preview`.
    - Belum ada `@astrojs/check` / script `astro check`, linter (`eslint`/`biome`), formatter (`prettier`), maupun automated test (misalnya untuk `src/utils/urlGuest.ts` dan alur RSVP).
-3. **Belum Ada Halaman 404 (`src/pages/404.astro`):** Jika tautan salah ketik, belum ada halaman fallback yang mengarahkan kembali ke undangan.
-4. **Belum Ada `README.md` & `.env.example`:**
+3. **Halaman 404 (`src/pages/404.astro` — Sudah Ditambahkan):** Tersedia halaman fallback bertema biru dengan tombol kembali ke `/`.
+4. **Belum Ada `README.md`:**
    - Belum ada dokumentasi cara instalasi, konfigurasi konten (`weddingData.ts`), penggantian aset, dan langkah *deployment* (Vercel/Netlify/Cloudflare Pages).
-   - `.gitignore` sudah mencantumkan pengecualian `!.env.example`, namun file `.env.example` belum dibuat (akan dibutuhkan saat integrasi database RSVP).
+   - `.env.example` sudah ditambahkan untuk `DATABASE_URL` dan `ADMIN_PIN`.
 
 ---
 
 ## Prioritas Tindak Lanjut yang Disarankan
 
 1. **Prioritas Tinggi (Wajib Sebelum Disebar ke Tamu):**
-   - Putuskan & integrasikan backend RSVP/Ucapan online (misal Supabase / Neon / Firebase) menggantikan `localStorage`, lalu bersihkan `INITIAL_WISHES` dummy.
+   - Isi `DATABASE_URL` Neon Postgres (dan `ADMIN_PIN`) di **Vercel Project Settings → Environment Variables**.
    - Ganti `mapsUrl` Akad & Resepsi dengan link pin/koordinat Google Maps lokasi sebenarnya.
    - Konfirmasi final ke mempelai: nama panggilan (`Rahmad` vs `Dony`), jam pasti Resepsi, dan keputusan section opsional (Galeri Foto / Love Story / Live Streaming).
-   - Lengkapi `site` di `astro.config.mjs` dan ubah `og:image` menjadi URL absolut.
 2. **Prioritas Menengah (Kualitas & Pengalaman Pengguna):**
    - Manfaatkan atau hapus aset tak terpakai (`couple-photo.jpg`) serta kompres ulang gambar latar (`floral-light-bg.jpg`, `cover-blue-botanical.jpg`) ke format WebP.
-   - Pindahkan Generator Link Tamu ke halaman terpisah `/buat-link` agar tidak muncul di footer tamu.
-   - Tambahkan unduhan kalender `.ics` untuk pengguna iOS/Apple Calendar dan perbaiki UX modal (`Escape` / backdrop click) serta fallback error clipboard.
+   - Tambahkan unduhan kalender `.ics` untuk pengguna iOS/Apple Calendar serta fallback error clipboard.
 3. **Prioritas Pendukung (Maintenance & Build):**
-   - Tambahkan `README.md`, `src/pages/404.astro`, serta script `astro check` / unit test sederhana.
+   - Tambahkan `README.md` serta script `astro check` / unit test sederhana.

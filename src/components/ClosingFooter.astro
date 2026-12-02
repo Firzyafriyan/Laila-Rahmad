@@ -1,113 +1,99 @@
 ---
-import { Check, Copy, Link2, Share2, X } from "@lucide/astro";
 import { WEDDING_DATA } from "../data/weddingData";
 import FloralBackdrop from "./FloralBackdrop.astro";
 import MonogramCrest from "./MonogramCrest.astro";
 import OrnamentalDivider from "./OrnamentalDivider.astro";
 ---
 
-<footer class="relative overflow-hidden bg-[#13294B] px-6 pt-16 pb-32 text-center text-white">
-  <FloralBackdrop variant="dark" flip />
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(91,130,178,0.22),_transparent_65%)]"></div>
+<footer class="relative overflow-hidden bg-[#13294B] text-center text-white">
+  <div class="relative overflow-hidden px-6 pt-16 pb-12">
+    <FloralBackdrop variant="dark" flip />
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(91,130,178,0.22),_transparent_65%)]"></div>
 
-  <div class="relative z-10 mx-auto max-w-sm">
-    <div data-reveal="up">
-      <p class="text-sm leading-relaxed text-[#EBF2FA]/90">
-        {WEDDING_DATA.closingMessage}
-      </p>
+    <div class="relative z-10 mx-auto max-w-sm">
+      <div data-reveal="up">
+        <p class="text-sm leading-relaxed text-[#EBF2FA]/90">
+          {WEDDING_DATA.closingMessage}
+        </p>
 
-      <OrnamentalDivider light />
+        <OrnamentalDivider light />
 
-      <p class="text-xs font-medium uppercase tracking-[0.22em] text-[#E6CFA3]">
-        Kami yang berbahagia,
-      </p>
+        <p class="text-xs font-medium uppercase tracking-[0.22em] text-[#E6CFA3]">
+          Kami yang berbahagia,
+        </p>
 
-      <h2 class="mt-2 font-wedding text-5xl leading-tight font-normal text-white">
-        {WEDDING_DATA.bride.shortName}{" "}
-        <span class="text-[#E6CFA3]">&amp;</span>{" "}
-        {WEDDING_DATA.groom.shortName}
-      </h2>
+        <h2 class="mt-2 font-wedding text-5xl leading-tight font-normal text-white">
+          {WEDDING_DATA.bride.shortName}{" "}
+          <span class="text-[#E6CFA3]">&amp;</span>{" "}
+          {WEDDING_DATA.groom.shortName}
+        </h2>
 
-      <div class="mt-6">
-        <MonogramCrest variant="dark" size="sm" />
+        <div class="mt-6">
+          <MonogramCrest variant="dark" size="sm" />
+        </div>
+
+        <p class="mt-8 text-[11px] text-[#DCE8F5]/60">
+          The Wedding of Laila &amp; Rahmad • 2026
+        </p>
       </div>
-
-      <div class="mt-8">
-        <button
-          id="open-link-modal-btn"
-          type="button"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-medium text-[#DCE8F5] transition hover:bg-white/20"
-        >
-          <Share2 class="h-3.5 w-3.5 text-[#E6CFA3]" />
-          <span>Buat Link Tamu (?to=)</span>
-        </button>
-      </div>
-
-      <p class="mt-6 text-[11px] text-[#DCE8F5]/60">
-        The Wedding of Laila &amp; Rahmad • 2026
-      </p>
     </div>
   </div>
 
-  <!-- Guest Link Generator Modal -->
-  <div
-    id="guest-link-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#091529]/75 p-4 backdrop-blur-xs"
-    aria-hidden="true"
-  >
-    <div class="w-full max-w-sm rounded-3xl border border-[#5B82B2]/35 bg-white p-6 text-left text-[#13294B] shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <Link2 class="h-4 w-4 text-[#2B4C7E]" />
-          <h3 class="font-serif text-xl font-semibold">Generator Link Tamu</h3>
-        </div>
-        <button
-          id="close-link-modal-btn"
-          type="button"
-          aria-label="Tutup modal"
-          class="cursor-pointer rounded-full p-1 text-[#526583] hover:bg-[#E8F0F8]"
+  <!-- Credit Strip -->
+  <div class="relative z-10 border-t border-white/10 bg-[#4A6482] px-6 pt-7 pb-24">
+    <p class="inline-flex items-center justify-center gap-1.5 text-xs font-medium tracking-wide text-white/95">
+      <span>Made with</span>
+      <svg
+        viewBox="0 0 24 24"
+        class="h-3.5 w-3.5 text-[#E11D48]"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <span>by Aksara Developer</span>
+    </p>
+
+    <div class="mt-4 flex items-center justify-center gap-4">
+      <a
+        href="https://instagram.com/aksara_developer"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram Aksara Developer"
+        class="text-white/95 transition duration-300 hover:scale-110 hover:text-[#E6CFA3]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <X class="h-4 w-4" />
-        </button>
-      </div>
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      </a>
 
-      <p class="mt-1.5 text-xs text-[#526583]">
-        Masukkan nama tamu untuk membuat tautan personal atau pesan siap kirim ke
-        WhatsApp.
-      </p>
-
-      <input
-        id="guest-link-input"
-        type="text"
-        value="Mbak Ella"
-        placeholder="Contoh: Mbak Ella"
-        class="mt-3 w-full rounded-xl border border-[#5B82B2]/35 bg-[#F8FBFF] px-3.5 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#2B4C7E]"
-      />
-
-      <div
-        id="guest-link-preview"
-        class="mt-3 rounded-xl bg-[#F0F5FB] p-3 text-[11px] break-all text-[#2B4C7E]"
-      ></div>
-
-      <div class="mt-4 grid grid-cols-2 gap-2.5">
-        <button
-          id="copy-guest-url-btn"
-          type="button"
-          class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#2B4C7E]/30 bg-[#F5F8FC] px-3 py-2.5 text-xs font-semibold text-[#13294B] hover:bg-[#E8F0F8]"
+      <a
+        href="https://wa.me/628131355613"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Aksara Developer"
+        class="text-white/95 transition duration-300 hover:scale-110 hover:text-[#E6CFA3]"
+      >
+        <svg
+          viewBox="0 0 16 16"
+          class="h-6 w-6"
+          fill="currentColor"
+          aria-hidden="true"
         >
-          <Copy class="h-3.5 w-3.5" />
-          <span id="copy-guest-url-label">Salin Link</span>
-        </button>
-
-        <button
-          id="copy-guest-wa-btn"
-          type="button"
-          class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#13294B] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#2B4C7E]"
-        >
-          <Check class="h-3.5 w-3.5 text-[#E6CFA3]" />
-          <span id="copy-guest-wa-label">Salin Teks WA</span>
-        </button>
-      </div>
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+        </svg>
+      </a>
     </div>
   </div>
 </footer>

@@ -1,0 +1,39 @@
+---
+import { ArrowLeft } from "@lucide/astro";
+import FloralBackdrop from "../components/FloralBackdrop.astro";
+import MonogramCrest from "../components/MonogramCrest.astro";
+import OrnamentalDivider from "../components/OrnamentalDivider.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Halaman Tidak Ditemukan — Laila & Rahmad" noIndex>
+  <main class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#13294B] px-6 py-12 text-center text-white">
+    <FloralBackdrop variant="dark" />
+
+    <div class="relative z-10 mx-auto max-w-sm rounded-3xl border border-white/15 bg-[#0F2340]/75 px-7 py-10 shadow-2xl backdrop-blur-md">
+      <MonogramCrest variant="dark" size="md" />
+
+      <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E6CFA3]">
+        404 • Halaman Tidak Ditemukan
+      </p>
+      <h1 class="mt-1 font-wedding text-4xl font-normal text-white">
+        Laila &amp; Rahmad
+      </h1>
+
+      <OrnamentalDivider light />
+
+      <p class="text-xs leading-relaxed text-[#DCE8F5]/85">
+        Maaf, tautan yang Anda buka tidak tersedia. Silakan kembali ke halaman
+        utama undangan pernikahan kami.
+      </p>
+
+      <a
+        href="/"
+        class="btn-shimmer mt-6 inline-flex items-center gap-2 rounded-full border border-[#E6CFA3]/55 bg-gradient-to-r from-[#2B4C7E] via-[#355D96] to-[#2B4C7E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition hover:scale-[1.03]"
+      >
+        <ArrowLeft class="h-3.5 w-3.5 text-[#E6CFA3]" />
+        <span>Buka Undangan</span>
+      </a>
+    </div>
+  </main>
+</Layout>
