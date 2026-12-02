@@ -106,8 +106,9 @@ function initScrollAnimations(): void {
         const activeId = entry.target.id;
         for (const pill of navPills) {
           const isMatch = pill.dataset.navTarget === activeId;
-          pill.classList.toggle("bg-white/15", isMatch);
           pill.classList.toggle("text-white", isMatch);
+          pill.classList.toggle("font-semibold", isMatch);
+          pill.classList.toggle("text-[#DCE8F5]/80", !isMatch);
         }
       }
     },

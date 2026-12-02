@@ -16,9 +16,11 @@ const flipClass = flip ? "-scale-x-100" : "";
           src="/images/floral-light-bg.jpg"
           alt=""
           loading="lazy"
-          class={`absolute inset-0 h-full w-full object-cover object-center opacity-75 ${flipClass}`}
+          class={`absolute inset-0 h-full w-full object-cover object-center opacity-55 ${flipClass}`}
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#F5F8FC]/40 via-transparent to-[#F5F8FC]/45"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(245,248,252,0.88)_30%,_rgba(245,248,252,0.38)_76%,_rgba(245,248,252,0.12)_100%)]"></div>
+        <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#F5F8FC] to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#F5F8FC] to-transparent"></div>
       </>
     ) : (
       <>
@@ -26,25 +28,12 @@ const flipClass = flip ? "-scale-x-100" : "";
           src="/images/cover-blue-botanical.jpg"
           alt=""
           loading="lazy"
-          class={`absolute inset-0 h-full w-full object-cover object-center opacity-35 ${flipClass}`}
+          class={`absolute inset-0 h-full w-full object-cover object-center opacity-50 ${flipClass}`}
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#13294B]/70 via-[#13294B]/55 to-[#0D1E38]/80"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(15,34,64,0.92)_38%,_rgba(19,41,75,0.62)_78%,_rgba(11,25,46,0.42)_100%)]"></div>
+        <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#13294B]/90 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#13294B]/90 to-transparent"></div>
       </>
     )
   }
-
-  <img
-    src="/images/floral-ornaments-overlay.webp"
-    alt=""
-    loading="lazy"
-    style="-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 55%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 55%);"
-    class={`absolute top-0 left-0 h-[580px] w-full object-cover object-top opacity-90 ${flipClass}`}
-  />
-  <img
-    src="/images/floral-ornaments-overlay.webp"
-    alt=""
-    loading="lazy"
-    style="-webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 55%); mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 55%);"
-    class={`absolute bottom-0 left-0 h-[580px] w-full object-cover object-bottom opacity-90 ${flipClass}`}
-  />
 </div>

@@ -6,15 +6,13 @@ import FloralBackdrop from "./FloralBackdrop.astro";
 
 <section
   id="amplop"
-  class="relative overflow-hidden bg-[#F5F8FC] px-6 py-12 text-center"
+  class="relative overflow-hidden bg-[#F5F8FC] px-6 py-14 text-center"
 >
   <FloralBackdrop variant="light" />
   <div class="relative z-10 mx-auto max-w-sm">
     <div data-reveal="up">
       <div class="rounded-3xl border border-[#5B82B2]/25 bg-white/92 px-6 py-8 shadow-[0_14px_34px_rgba(19,41,75,0.06)] backdrop-blur-[2px]">
-        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF2FA] text-[#2B4C7E]">
-          <Gift class="h-6 w-6" />
-        </div>
+        <Gift class="mx-auto mb-3 h-7 w-7 text-[#2B4C7E]" />
 
         <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#2B4C7E]">
           Dompet Digital
@@ -59,9 +57,7 @@ import FloralBackdrop from "./FloralBackdrop.astro";
                       {wallet.type === "bank" ? (
                         <div class="h-6 w-8 rounded-md border border-[#E6CFA3]/60 bg-gradient-to-br from-[#F1DFBA] to-[#B8924F] opacity-90"></div>
                       ) : (
-                        <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15">
-                          <Smartphone class="h-4 w-4 text-[#E6CFA3]" />
-                        </div>
+                        <Smartphone class="h-5 w-5 text-[#E6CFA3]" />
                       )}
                     </div>
 
