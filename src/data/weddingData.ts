@@ -31,6 +31,9 @@ export interface WishItem {
   createdAt: string;
 }
 
+const EVENT_MAPS_URL =
+  "https://www.google.com/maps/place/8%C2%B022'23.0%22S+113%C2%B028'33.4%22E/@-8.3730507,113.4733772,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-8.3730507!4d113.4759521";
+
 export const WEDDING_DATA = {
   shortTitle: "Laila & Rahmad",
   fullTitle: "The Wedding of Laila & Rahmad",
@@ -51,7 +54,7 @@ export const WEDDING_DATA = {
     mother: "Ibu Selly Marcellina",
   },
   highlightDates: "10 & 15 . 12 . 2026",
-  akadTargetIso: "2026-12-10T18:00:00+07:00",
+  akadTargetIso: "2026-12-10T10:00:00+07:00",
   resepsiTargetIso: "2026-12-15T09:00:00+07:00",
   audioUrl: "/audio/asmalibrasi.mp3",
   quote: {
@@ -69,13 +72,12 @@ export const WEDDING_DATA = {
       badgeNote: "Tamu khusus dari mempelai pria",
       dayName: "Kamis",
       dateDisplay: "10 Desember 2026",
-      timeDisplay: "18.00 WIB – Selesai",
+      timeDisplay: "10.00 WIB - Selesai",
       venue: "Kediaman Bapak Moh. Sholeh",
       address: "Dsn. Kauman, Puger Kulon, Puger, Kab. Jember",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Dusun+Kauman+Puger+Kulon+Puger+Jember",
-      calendarStartUtc: "20261210T110000Z",
-      calendarEndUtc: "20261210T140000Z",
+      mapsUrl: EVENT_MAPS_URL,
+      calendarStartUtc: "20261210T030000Z",
+      calendarEndUtc: "20261210T060000Z",
       calendarDetails:
         "Akad Nikah Lailatul Fitria & Rahmad Dony Suliyanto (Tamu khusus dari mempelai pria) di Kediaman Bapak Moh. Sholeh, Dsn. Kauman, Puger Kulon, Puger.",
     },
@@ -87,8 +89,7 @@ export const WEDDING_DATA = {
       timeDisplay: "Jam Bebas",
       venue: "Kediaman Bapak Moh. Sholeh",
       address: "Dsn. Kauman, Puger Kulon, Puger, Jember",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Dusun+Kauman+Puger+Kulon+Puger+Jember",
+      mapsUrl: EVENT_MAPS_URL,
       calendarStartUtc: "20261215T020000Z",
       calendarEndUtc: "20261215T140000Z",
       calendarDetails:

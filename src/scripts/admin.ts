@@ -33,7 +33,7 @@ Wassalamu'alaikum Wr. Wb.`,
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{nama}* untuk menghadiri rangkaian acara pernikahan kami:
 
 *Lailatul Fitria & Rahmad Dony Suliyanto*
-• Akad Nikah (Tamu Khusus Mempelai Pria): Kamis, 10 Desember 2026, Pukul 18.00 WIB – Selesai
+• Akad Nikah (Tamu Khusus Mempelai Pria): Kamis, 10 Desember 2026, Pukul 10.00 WIB - Selesai
 • Resepsi: Selasa, 15 Desember 2026
 Kediaman Bapak Moh. Sholeh, Dsn. Kauman, Puger Kulon, Puger, Jember
 

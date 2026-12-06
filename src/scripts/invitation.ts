@@ -232,12 +232,12 @@ function initCountdown(): void {
     const resepsiMs = new Date(WEDDING_DATA.resepsiTargetIso).getTime();
 
     let targetMs = akadMs;
-    let label = "Menuju Akad Nikah — 10 Desember 2026";
+    let label = "Menuju Akad Nikah - 10 Desember 2026";
     activeTargetId = "acara-akad";
 
     if (now >= akadMs && now < resepsiMs) {
       targetMs = resepsiMs;
-      label = "Menuju Resepsi — 15 Desember 2026";
+      label = "Menuju Resepsi - 15 Desember 2026";
       activeTargetId = "acara-resepsi";
     }
 

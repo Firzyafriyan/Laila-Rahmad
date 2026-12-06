@@ -48,7 +48,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 export function buildGoogleCalendarUrl(event: EventItem): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${event.title} — Pernikahan Laila & Rahmad`,
+    text: `${event.title} - Pernikahan Laila & Rahmad`,
     dates: `${event.calendarStartUtc}/${event.calendarEndUtc}`,
     details: event.calendarDetails,
     location: `${event.venue}, ${event.address}`,
