@@ -538,7 +538,9 @@ export function initAdminPage(): void {
 
   copyAllBtn?.addEventListener("click", async () => {
     if (guests.length === 0) return;
-    const allLines = guests.map((g) => `${g.name} : ${buildGuestPayload(g).url}`).join("\n");
+    const allLines = guests
+      .map((g, idx) => `${idx + 1}. ${g.name} : ${buildGuestPayload(g).url}`)
+      .join("\n");
     if (await copyToClipboard(allLines)) {
       flashButtonLabel(copyAllBtn, "Semua Tersalin!", "Salin Semua Link");
     }
