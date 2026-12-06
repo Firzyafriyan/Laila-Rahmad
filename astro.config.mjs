@@ -6,7 +6,7 @@ const siteUrl =
   process.env.SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://lailarahmad.vercel.app");
+    : "https://laila-rahmad.vercel.app");
 
 export default defineConfig({
   site: siteUrl,

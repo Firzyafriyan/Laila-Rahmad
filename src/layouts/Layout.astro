@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { title = WEDDING_DATA.fullTitle, noIndex = false } = Astro.props;
-const siteBase = Astro.site?.toString() ?? "https://lailarahmad.vercel.app";
+const siteBase = Astro.site?.toString() ?? "https://laila-rahmad.vercel.app";
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 const ogImageUrl = new URL("/images/couple-close.jpg", siteBase).toString();
 ---

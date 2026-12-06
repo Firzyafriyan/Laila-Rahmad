@@ -56,7 +56,11 @@ function parseGuestNames(rawText: string): string[] {
   const seen = new Set<string>();
   const names: string[] = [];
   for (const line of rawText.split(/\r?\n/)) {
-    const clean = line.trim().replace(/[<>]/g, "").slice(0, 80);
+    const clean = line
+      .trim()
+      .replace(/^\d+[.)]\s*/, "")
+      .replace(/[<>]/g, "")
+      .slice(0, 80);
     if (!clean) continue;
     const key = clean.toLowerCase();
     if (seen.has(key)) continue;
@@ -534,7 +538,7 @@ export function initAdminPage(): void {
 
   copyAllBtn?.addEventListener("click", async () => {
     if (guests.length === 0) return;
-    const allLines = guests.map((g) => `${g.name}: ${buildGuestPayload(g).url}`).join("\n");
+    const allLines = guests.map((g) => `${g.name} : ${buildGuestPayload(g).url}`).join("\n");
     if (await copyToClipboard(allLines)) {
       flashButtonLabel(copyAllBtn, "Semua Tersalin!", "Salin Semua Link");
     }

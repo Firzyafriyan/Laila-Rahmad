@@ -1,4 +1,7 @@
 import { neon } from "@neondatabase/serverless";
+import { INITIAL_ADMIN_GUESTS } from "../data/seedGuests";
+
+const GUEST_SEED_KEY = "guests_seed_batch_1";
 
 let schemaReadyPromise: Promise<void> | null = null;
 
@@ -74,6 +77,32 @@ export async function ensureSchema(): Promise<void> {
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      const seededRows = (await sql`
+        SELECT key FROM admin_settings WHERE key = ${GUEST_SEED_KEY} LIMIT 1
+      `) as Array<{ key: string }>;
+      if (seededRows.length === 0) {
+        const ids = INITIAL_ADMIN_GUESTS.map((_, i) => `guest-seed-${i + 1}`);
+        const names = [...INITIAL_ADMIN_GUESTS];
+        const baseMs = Date.now() - INITIAL_ADMIN_GUESTS.length * 1000;
+        const timestamps = INITIAL_ADMIN_GUESTS.map((_, i) =>
+          new Date(baseMs + (INITIAL_ADMIN_GUESTS.length - i) * 1000).toISOString()
+        );
+        await sql`
+          INSERT INTO guests (id, name, mode, sent, created_at)
+          SELECT id, name, 'resepsi', FALSE, created_at
+          FROM unnest(
+            ${ids}::text[],
+            ${names}::text[],
+            ${timestamps}::timestamptz[]
+          ) AS t(id, name, created_at)
+          ON CONFLICT (LOWER(name)) DO NOTHING
+        `;
+        await sql`
+          INSERT INTO admin_settings (key, value)
+          VALUES (${GUEST_SEED_KEY}, 'done')
+          ON CONFLICT (key) DO NOTHING
+        `;
+      }
     })().catch((err) => {
       schemaReadyPromise = null;
       throw err;
