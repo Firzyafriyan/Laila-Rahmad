@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import { WEDDING_DATA } from "../data/weddingData";
@@ -6,9 +7,16 @@ import { WEDDING_DATA } from "../data/weddingData";
 interface Props {
   title?: string;
   noIndex?: boolean;
+  withTransitions?: boolean;
+  withAudio?: boolean;
 }
 
-const { title = WEDDING_DATA.fullTitle, noIndex = false } = Astro.props;
+const {
+  title = WEDDING_DATA.fullTitle,
+  noIndex = false,
+  withTransitions = false,
+  withAudio = false,
+} = Astro.props;
 const siteBase = Astro.site?.toString() ?? "https://laila-rahmad.vercel.app";
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 const ogImageUrl = new URL("/images/couple-close.jpg", siteBase).toString();
@@ -58,8 +66,20 @@ const ogImageUrl = new URL("/images/couple-close.jpg", siteBase).toString();
       href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    {withTransitions && <ClientRouter />}
   </head>
   <body class="bg-[#0D1E38] text-[#1B2A4A] antialiased selection:bg-[#2B4C7E] selection:text-white">
+    {
+      withAudio && (
+        <audio
+          id="bg-audio"
+          src={WEDDING_DATA.audioUrl}
+          loop
+          preload="auto"
+          transition:persist="wedding-audio"
+        />
+      )
+    }
     <slot />
     <Analytics />
   </body>

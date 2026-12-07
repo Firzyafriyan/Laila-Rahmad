@@ -8,72 +8,61 @@ import {
 const STORAGE_KEY = "laila_rahmad_wishes_v1";
 const ITEMS_PER_PAGE = 4;
 
-/** Sets dynamic --vh for mobile in-app browsers and prevents horizontal overflow. */
-function initViewportHeight(): void {
+let globalsBound = false;
+let shouldPlayAudio = false;
+let countdownIntervalId: number | undefined;
+
+function getAudioElement(): HTMLAudioElement | null {
+  return document.getElementById("bg-audio") as HTMLAudioElement | null;
+}
+
+function stopAudio(): void {
+  const audio = getAudioElement();
+  if (audio && !audio.paused) {
+    audio.pause();
+  }
+}
+
+function playAudioIfAllowed(): void {
+  const audio = getAudioElement();
+  if (shouldPlayAudio && audio && audio.paused && !document.hidden) {
+    audio.volume = 0.55;
+    audio.play().catch(() => {});
+  }
+}
+
+/** Binds global viewport height and audio pause/resume listeners once across transitions. */
+function ensureGlobalListeners(): void {
+  if (globalsBound) return;
+  globalsBound = true;
+
   const updateVh = () => {
     const vh = window.innerHeight * 0.01;
     document.documentElement.style.setProperty("--vh", `${vh}px`);
   };
   updateVh();
   window.addEventListener("resize", updateVh);
-}
-
-/** Handles CoverGate lock, ?to= personalization, and background music auto-play/auto-stop. */
-function initCoverAndAudio(guestName: string): void {
-  const coverGate = document.getElementById("cover-gate");
-  const coverGuestEl = document.getElementById("cover-guest-name");
-  const openBtn = document.getElementById("open-invitation-btn");
-  const floatingControls = document.getElementById("floating-controls");
-  const audio = document.getElementById("bg-audio") as HTMLAudioElement | null;
-
-  let hasOpenedInvitation = false;
-
-  if (coverGuestEl) {
-    coverGuestEl.textContent = guestName;
-  }
-
-  document.body.style.overflow = "hidden";
-
-  const stopAudio = () => {
-    if (audio && !audio.paused) {
-      audio.pause();
-    }
-  };
-
-  const resumeAudio = () => {
-    if (hasOpenedInvitation && audio && audio.paused && !document.hidden) {
-      audio.play().catch(() => {});
-    }
-  };
-
-  openBtn?.addEventListener("click", () => {
-    hasOpenedInvitation = true;
-    if (coverGate) {
-      coverGate.classList.add("-translate-y-full", "opacity-0", "pointer-events-none");
-      coverGate.setAttribute("aria-hidden", "true");
-    }
-    document.body.style.overflow = "";
-    floatingControls?.classList.remove("opacity-0");
-
-    if (audio) {
-      audio.volume = 0.55;
-      audio.play().catch(() => {});
-    }
-  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       stopAudio();
     } else {
-      resumeAudio();
+      playAudioIfAllowed();
     }
   });
 
   window.addEventListener("pagehide", stopAudio);
   window.addEventListener("beforeunload", stopAudio);
   window.addEventListener("blur", stopAudio);
-  window.addEventListener("pageshow", resumeAudio);
-  window.addEventListener("focus", resumeAudio);
+  window.addEventListener("pageshow", playAudioIfAllowed);
+  window.addEventListener("focus", playAudioIfAllowed);
+
+  document.addEventListener("astro:before-swap", () => {
+    if (countdownIntervalId !== undefined) {
+      window.clearInterval(countdownIntervalId);
+      countdownIntervalId = undefined;
+    }
+  });
 }
 
 /** Smoothly scrolls to a target element with cubic ease-in-out at 60fps+. */
@@ -268,7 +257,10 @@ function initCountdown(): void {
   };
 
   tick();
-  window.setInterval(tick, 1000);
+  if (countdownIntervalId !== undefined) {
+    window.clearInterval(countdownIntervalId);
+  }
+  countdownIntervalId = window.setInterval(tick, 1000);
 }
 
 /** Controls Digital Gift accordion drawer and one-tap wallet copy buttons. */
@@ -553,10 +545,61 @@ function initRsvp(guestName: string): void {
     });
 }
 
-export function initInvitation(): void {
+/** Initializes the cover page (/) and routes "Buka Undangan" to /undangan while preserving ?to=. */
+export function initCoverPage(): void {
+  const coverGate = document.getElementById("cover-gate");
+  if (!coverGate) return;
+
+  ensureGlobalListeners();
+  document.body.style.overflow = "";
+  shouldPlayAudio = false;
+  stopAudio();
+
   const guestName = getGuestNameFromUrl();
-  initViewportHeight();
-  initCoverAndAudio(guestName);
+  const coverGuestEl = document.getElementById("cover-guest-name");
+  const openBtn = document.getElementById("open-invitation-btn") as HTMLAnchorElement | null;
+
+  if (coverGuestEl) {
+    coverGuestEl.textContent = guestName;
+  }
+
+  if (openBtn) {
+    const rawTo = new URLSearchParams(window.location.search).get("to")?.trim();
+    openBtn.href = rawTo
+      ? `/undangan?to=${encodeURIComponent(rawTo)}`
+      : "/undangan";
+
+    if (!openBtn.dataset.bound) {
+      openBtn.dataset.bound = "1";
+      openBtn.addEventListener("click", () => {
+        shouldPlayAudio = true;
+        playAudioIfAllowed();
+      });
+    }
+  }
+}
+
+/** Initializes the main invitation page (/undangan). */
+export function initUndanganPage(): void {
+  const heroEl = document.getElementById("hero");
+  if (!heroEl) return;
+
+  ensureGlobalListeners();
+  document.body.style.overflow = "";
+  shouldPlayAudio = true;
+  playAudioIfAllowed();
+
+  // Fallback for direct visits to /undangan when browser blocks initial autoplay
+  const audio = getAudioElement();
+  if (audio && audio.paused) {
+    const unlockOnGesture = () => {
+      playAudioIfAllowed();
+    };
+    window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+    window.addEventListener("touchstart", unlockOnGesture, { once: true });
+  }
+
+  const guestName = getGuestNameFromUrl();
   initScrollAnimations();
   initCountdown();
   initDigitalGift();

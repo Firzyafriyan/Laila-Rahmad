@@ -19,7 +19,7 @@ const DEFAULT_TEMPLATES: Record<TemplateMode, string> = {
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{nama}* untuk menghadiri acara resepsi pernikahan kami:
 
 *Lailatul Fitria & Rahmad Dony Suliyanto*
-Selasa, 15 Desember 2026
+Selasa, 15 Desember 2026, Pukul 08.00 WIB - Selesai
 Kediaman Bapak Moh. Sholeh, Dsn. Kauman, Puger Kulon, Jember
 
 Info lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:
@@ -34,7 +34,7 @@ Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{
 
 *Lailatul Fitria & Rahmad Dony Suliyanto*
 • Akad Nikah (Tamu Khusus Mempelai Pria): Kamis, 10 Desember 2026, Pukul 10.00 WIB - Selesai
-• Resepsi: Selasa, 15 Desember 2026
+• Resepsi: Selasa, 15 Desember 2026, Pukul 08.00 WIB - Selesai
 Kediaman Bapak Moh. Sholeh, Dsn. Kauman, Puger Kulon, Puger, Jember
 
 Info lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:

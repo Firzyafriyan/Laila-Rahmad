@@ -1,43 +1,14 @@
 ---
-import ClosingFooter from "../components/ClosingFooter.astro";
-import CountdownSection from "../components/CountdownSection.astro";
-import CoupleSection from "../components/CoupleSection.astro";
 import CoverGate from "../components/CoverGate.astro";
-import DesktopLeftPanel from "../components/DesktopLeftPanel.astro";
-import DigitalGiftSection from "../components/DigitalGiftSection.astro";
-import EventsSection from "../components/EventsSection.astro";
-import FloatingControls from "../components/FloatingControls.astro";
-import FloatingPetals from "../components/FloatingPetals.astro";
-import HeroSection from "../components/HeroSection.astro";
-import RsvpSection from "../components/RsvpSection.astro";
 import { WEDDING_DATA } from "../data/weddingData";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title={WEDDING_DATA.fullTitle}>
-  <audio id="bg-audio" src={WEDDING_DATA.audioUrl} loop preload="auto"></audio>
-
+<Layout title={WEDDING_DATA.fullTitle} withTransitions withAudio>
   <CoverGate />
-
-  <div class="mx-auto flex min-h-screen w-full lg:flex-row">
-    <DesktopLeftPanel />
-
-    <main class="mx-auto w-full max-w-[460px] bg-[#F5F8FC] shadow-[0_0_60px_rgba(5,12,26,0.5)] lg:mx-0 lg:w-[460px] lg:shrink-0">
-      <HeroSection />
-      <CoupleSection />
-      <CountdownSection />
-      <EventsSection />
-      <DigitalGiftSection />
-      <RsvpSection />
-      <ClosingFooter />
-    </main>
-  </div>
-
-  <FloatingPetals tone="blue" fixed />
-  <FloatingControls />
 </Layout>
 
 <script>
-  import { initInvitation } from "../scripts/invitation";
-  initInvitation();
+  import { initCoverPage } from "../scripts/invitation";
+  document.addEventListener("astro:page-load", initCoverPage);
 </script>

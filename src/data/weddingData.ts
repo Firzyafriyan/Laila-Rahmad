@@ -55,7 +55,7 @@ export const WEDDING_DATA = {
   },
   highlightDates: "10 & 15 . 12 . 2026",
   akadTargetIso: "2026-12-10T10:00:00+07:00",
-  resepsiTargetIso: "2026-12-15T09:00:00+07:00",
+  resepsiTargetIso: "2026-12-15T08:00:00+07:00",
   audioUrl: "/audio/asmalibrasi.mp3",
   quote: {
     text: "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”",
@@ -86,11 +86,11 @@ export const WEDDING_DATA = {
       title: "Resepsi",
       dayName: "Selasa",
       dateDisplay: "15 Desember 2026",
-      timeDisplay: "Jam Bebas",
+      timeDisplay: "08.00 WIB - Selesai",
       venue: "Kediaman Bapak Moh. Sholeh",
       address: "Dsn. Kauman, Puger Kulon, Puger, Jember",
       mapsUrl: EVENT_MAPS_URL,
-      calendarStartUtc: "20261215T020000Z",
+      calendarStartUtc: "20261215T010000Z",
       calendarEndUtc: "20261215T140000Z",
       calendarDetails:
         "Resepsi Pernikahan Lailatul Fitria & Rahmad Dony Suliyanto di Kediaman Bapak Moh. Sholeh, Dsn. Kauman, Puger Kulon, Jember.",
