@@ -13,9 +13,10 @@ const flipClass = flip ? "-scale-x-100" : "";
     variant === "light" ? (
       <>
         <img
-          src="/images/floral-light-bg.jpg"
+          src="/images/floral-light-bg.webp"
           alt=""
           loading="lazy"
+          decoding="async"
           class={`absolute inset-0 h-full w-full object-cover object-center opacity-55 ${flipClass}`}
         />
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(245,248,252,0.88)_30%,_rgba(245,248,252,0.38)_76%,_rgba(245,248,252,0.12)_100%)]"></div>
@@ -25,9 +26,10 @@ const flipClass = flip ? "-scale-x-100" : "";
     ) : (
       <>
         <img
-          src="/images/cover-blue-botanical.jpg"
+          src="/images/cover-blue-botanical.webp"
           alt=""
           loading="lazy"
+          decoding="async"
           class={`absolute inset-0 h-full w-full object-cover object-center opacity-50 ${flipClass}`}
         />
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(15,34,64,0.92)_38%,_rgba(19,41,75,0.62)_78%,_rgba(11,25,46,0.42)_100%)]"></div>

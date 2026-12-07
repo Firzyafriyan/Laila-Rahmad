@@ -10,8 +10,10 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
   <div class="relative overflow-hidden bg-[#13294B] px-6 pt-12 pb-8 text-center">
     <!-- Background Foto Pengantin (lembut agar card utama di tengah tetap menonjol) -->
     <img
-      src="/images/couple-close.jpg"
+      src="/images/couple-close.webp"
       alt=""
+      decoding="async"
+      fetchpriority="high"
       data-parallax="0.12"
       class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-45 blur-[2px] will-change-transform"
     />
@@ -23,6 +25,8 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
     <img
       src="/images/floral-ornaments-overlay.webp"
       alt=""
+      decoding="async"
+      fetchpriority="high"
       class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-95"
     />
 
@@ -37,8 +41,10 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
           <div class="group relative h-64 w-52 overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#E6CFA3]/80 bg-white/95 p-1.5 shadow-[0_20px_48px_rgba(6,14,28,0.5)]">
             <div class="pointer-events-none absolute inset-2.5 z-10 rounded-t-full rounded-b-2xl border border-[#C9A96E]/65"></div>
             <img
-              src="/images/couple-close.jpg"
+              src="/images/couple-close.webp"
               alt="Lailatul Fitria & Rahmad Dony Suliyanto"
+              decoding="async"
+              fetchpriority="high"
               class="h-full w-full rounded-t-full rounded-b-2xl object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
           </div>

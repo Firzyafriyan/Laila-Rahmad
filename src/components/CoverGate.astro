@@ -11,8 +11,10 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
   style="min-height: calc(var(--vh, 1vh) * 100);"
 >
   <img
-    src="/images/cover-blue-botanical.jpg"
+    src="/images/cover-blue-botanical.webp"
     alt=""
+    decoding="async"
+    fetchpriority="high"
     class="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-90"
   />
   <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E1F3A]/65 via-[#13294B]/55 to-[#0B1A31]/85"></div>
@@ -23,8 +25,10 @@ import OrnamentalDivider from "./OrnamentalDivider.astro";
       <div class="animate-cover-1 animate-gentle-float mb-3">
         <div class="relative mx-auto h-40 w-32 overflow-hidden rounded-t-full border-2 border-[#E6CFA3]/80 bg-[#0F2340] p-1 shadow-[0_14px_38px_rgba(6,14,28,0.55)] sm:h-44 sm:w-36">
           <img
-            src="/images/couple-opening.jpg"
+            src="/images/couple-opening.webp"
             alt="Laila & Rahmad"
+            decoding="async"
+            fetchpriority="high"
             class="h-full w-full rounded-t-full border border-[#E6CFA3]/50 object-cover object-top"
           />
         </div>
